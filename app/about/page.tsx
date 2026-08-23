@@ -3,6 +3,7 @@ import Link from 'next/link';
 import Navbar from '@/components/Navbar';
 import Footer from '@/components/Footer';
 import CtaSection from '@/components/CtaSection';
+import AboutVideoHero from '@/components/AboutVideoHero';
 
 const teamMembers = [
   {
@@ -48,42 +49,8 @@ export default function AboutPage() {
     <main className="min-h-screen bg-white">
       <Navbar />
 
-      {/* Hero Header */}
-      <section className="bg-brand-blue pt-36 pb-20 md:pt-44 md:pb-28 text-white text-center">
-        <div className="max-w-[80rem] mx-auto px-[5%]">
-          <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4 max-w-4xl mx-auto">
-            Welcome to Saturn Estate - Your Trusted Real Estate Partner
-          </h1>
-          <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto mb-8 font-normal">
-            With a commitment to excellence and a passion for real estate, we are here to guide you every step of the way.
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-4 mb-14">
-            <Link
-              href="/listing"
-              className="bg-white text-black hover:bg-white/90 text-sm font-semibold px-8 py-3.5 rounded-full transition-all duration-200 shadow-xl hover:scale-105"
-            >
-              Browse Listing
-            </Link>
-            <Link
-              href="/list-your-place"
-              className="bg-white/20 backdrop-blur-md text-white border border-white/40 hover:bg-white hover:text-black text-sm font-semibold px-8 py-3.5 rounded-full transition-all duration-200 shadow-xl hover:scale-105"
-            >
-              Add Property
-            </Link>
-          </div>
-
-          <div className="rounded-2xl overflow-hidden shadow-2xl max-w-5xl mx-auto">
-            <Image
-              src="https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522b0b43cc18faf8eb1ed70_Realestatoe_1.jpg"
-              alt="Saturn Estate Building"
-              width={1600}
-              height={900}
-              className="w-full h-auto object-cover"
-              priority
-            />
-          </div>
-        </div>
-      </section>
+      {/* Apple-style Scroll Scrubbed Video Hero */}
+      <AboutVideoHero />
 
       {/* Vision Section */}
       <section className="py-20 md:py-28 bg-white">
