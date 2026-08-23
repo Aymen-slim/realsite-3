@@ -40,11 +40,11 @@ const steps = [
   },
 ];
 
-const RANGES = [
+const RANGES: ReadonlyArray<readonly [number, number, number, number]> = [
   [0, 0, 0.22, 0.38],
   [0.26, 0.4, 0.58, 0.74],
   [0.62, 0.76, 1, 1.08],
-] as const;
+];
 
 function paint(
   cards: Array<HTMLElement | null>,
