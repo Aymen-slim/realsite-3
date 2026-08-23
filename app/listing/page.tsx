@@ -6,7 +6,7 @@ import Footer from '@/components/Footer';
 const allListings = [
   {
     tag: 'Rent',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8a015d8370397e5096f_Thumbnail_SaturnEstate_7.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8a015d8370397e5096f_Thumbnail_Realestatoe_7.jpg',
     address: '789 Skyline Avenue, Chicago, IL 60601',
     title: 'Penthouse for Rent in Chicago',
     description: 'This charming cottage features two bedrooms, a spacious living room, and a beautifully landscaped backyard.',
@@ -18,7 +18,7 @@ const allListings = [
   },
   {
     tag: 'Rent',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d82f7aa5558d08706f4d_Thumbnail_SaturnEstate_5.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d82f7aa5558d08706f4d_Thumbnail_Realestatoe_5.jpg',
     address: '567 Market, San Francisco, CA 94103',
     title: 'Retreat for Rent in Lake Tahoe',
     description: 'This charming cottage features two bedrooms, a spacious living room, and a beautifully landscaped backyard.',
@@ -30,7 +30,7 @@ const allListings = [
   },
   {
     tag: 'Rent',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d7d7a22f3b10ad024842_Thumbnail_SaturnEstate_4.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d7d7a22f3b10ad024842_Thumbnail_Realestatoe_4.jpg',
     address: '567 Street, San Francisco, CA 94103',
     title: 'Apartment for Rent in San Francisco',
     description: 'This charming cottage features two bedrooms, a spacious living room, and a beautifully landscaped backyard.',
@@ -42,7 +42,7 @@ const allListings = [
   },
   {
     tag: 'Sale',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d71ff02a9e144a1656f4_Thumbnail_SaturnEstate_3.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d71ff02a9e144a1656f4_Thumbnail_Realestatoe_3.jpg',
     address: '456 Elmwood Avenue, Seattle, WA 98101',
     title: 'Cozy Cottage in Seattle',
     description: 'This charming cottage features two bedrooms, a spacious living room, and a beautifully landscaped backyard.',
@@ -54,7 +54,7 @@ const allListings = [
   },
   {
     tag: 'Sale',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8c1c4e9bb62939fbf49_Thumbnail_SaturnEstate_8.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8c1c4e9bb62939fbf49_Thumbnail_Realestatoe_8.jpg',
     address: '101 Pine Street, New York, NY 10001',
     title: 'Downtown Loft in New York City',
     description: 'This charming cottage features two bedrooms, a spacious living room, and a beautifully landscaped backyard.',
@@ -66,7 +66,7 @@ const allListings = [
   },
   {
     tag: 'Sale',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8650a3ee96f42d2a44e_Thumbnail_SaturnEstate_6.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8650a3ee96f42d2a44e_Thumbnail_Realestatoe_6.jpg',
     address: '123 Ocean Drive, Miami Beach, FL 33139',
     title: 'Luxury Condo in Miami Beach',
     description: 'This charming cottage features two bedrooms, a spacious living room, and a beautifully landscaped backyard.',

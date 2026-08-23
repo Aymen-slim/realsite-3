@@ -8,7 +8,7 @@ const listings = [
   {
     tag: 'Rent',
     image:
-      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8a015d8370397e5096f_Thumbnail_SaturnEstate_7.jpg',
+      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8a015d8370397e5096f_Thumbnail_Realestatoe_7.jpg',
     address: '789 Skyline Avenue, Chicago, IL 60601',
     title: 'Penthouse for Rent in Chicago',
     description:
@@ -22,7 +22,7 @@ const listings = [
   {
     tag: 'Rent',
     image:
-      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d82f7aa5558d08706f4d_Thumbnail_SaturnEstate_5.jpg',
+      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d82f7aa5558d08706f4d_Thumbnail_Realestatoe_5.jpg',
     address: '567 Market, San Francisco, CA 94103',
     title: 'Retreat for Rent in Lake Tahoe',
     description:
@@ -36,7 +36,7 @@ const listings = [
   {
     tag: 'Rent',
     image:
-      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d7d7a22f3b10ad024842_Thumbnail_SaturnEstate_4.jpg',
+      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d7d7a22f3b10ad024842_Thumbnail_Realestatoe_4.jpg',
     address: '567 Street, San Francisco, CA 94103',
     title: 'Apartment for Rent in San Francisco',
     description:

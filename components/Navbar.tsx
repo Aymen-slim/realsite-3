@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -43,11 +44,20 @@ export default function Navbar() {
         }`}
       >
         {/* Saturn Estate Logo */}
-        <Link href="/" className="flex-shrink-0 transition-opacity hover:opacity-90 flex items-center space-x-2.5">
-          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-colors duration-300 ${
-            isPastHeader ? 'bg-brand-blue text-white shadow-sm' : 'bg-white text-black shadow-md'
-          }`}>
-            S
+        <Link href="/" className="flex-shrink-0 transition-opacity hover:opacity-90 flex items-center space-x-2.5 sm:space-x-3">
+          <div className="relative w-8 h-8 sm:w-10 sm:h-10 flex-shrink-0">
+            <Image
+              src="/images/saturn-logo.png"
+              alt="Saturn Estate Logo"
+              width={44}
+              height={44}
+              className={`w-full h-full object-contain transition-all duration-300 ${
+                isPastHeader
+                  ? 'filter invert brightness-50 contrast-125'
+                  : 'drop-shadow-[0_2px_10px_rgba(0,0,0,0.8)]'
+              }`}
+              priority
+            />
           </div>
           <span className={`text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
             isPastHeader ? 'text-[#1d1d1f]' : 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'

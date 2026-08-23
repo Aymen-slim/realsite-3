@@ -14,7 +14,7 @@ const postsData: Record<string, {
     title: 'Boost your home Value with These Renovation Ideas',
     category: 'Property',
     readTime: '7 min read',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d0164eb02bed57e36530_Thumbnail_SaturnEstate_12.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d0164eb02bed57e36530_Thumbnail_Realestatoe_12.jpg',
     content: [
       'Planning to sell your home or looking to build equity for the future? Strategic renovations can drastically elevate both your quality of life and your resale valuation.',
       '1. Kitchen Modernization: The kitchen remains the epicenter of residential value. Upgrading to quartz countertops, integrated cabinetry, and high-efficiency induction cooktops delivers strong returns.',
@@ -26,7 +26,7 @@ const postsData: Record<string, {
     title: "Investing in Real Estate: A Beginner's Guide",
     category: 'Investment',
     readTime: '6 min read',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523900ebea7372ec0322796_Thumbnail_SaturnEstate_11.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523900ebea7372ec0322796_Thumbnail_Realestatoe_11.jpg',
     content: [
       'Real estate continues to be one of the most reliable vehicles for long-term wealth preservation and appreciation.',
       'Understanding Cash Flow vs. Appreciation: While capital appreciation builds long-term net worth, consistent rental cash flow ensures financial resilience against economic fluctuations.',
@@ -38,7 +38,7 @@ const postsData: Record<string, {
     title: 'Top 10 Tips for First-Time Homebuyers',
     category: 'Tips',
     readTime: '5 min read',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523898daeeb16df64803930_Thumbnail_SaturnEstate_10.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523898daeeb16df64803930_Thumbnail_Realestatoe_10.jpg',
     content: [
       'Stepping into homeownership is an exciting milestone. Here is our curated guide to navigating the market confidently.',
       '1. Get Pre-Approved Early: A strong pre-approval letter gives you negotiating leverage and defines your purchasing boundaries.',
@@ -50,7 +50,7 @@ const postsData: Record<string, {
     title: 'Navigating the Luxury Real Estate Market',
     category: 'Luxury',
     readTime: '8 min read',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8a015d8370397e5096f_Thumbnail_SaturnEstate_7.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8a015d8370397e5096f_Thumbnail_Realestatoe_7.jpg',
     content: [
       'Luxury real estate demands discrete representation, off-market access, and comprehensive architectural due diligence.',
       'From waterfront zoning rights to private dock permits, our advisory group delivers precision insights for generational estate acquisitions.',
@@ -60,7 +60,7 @@ const postsData: Record<string, {
     title: 'The Future of Real Estate Trends to Watch in 2023',
     category: 'Trends',
     readTime: '6 min read',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8650a3ee96f42d2a44e_Thumbnail_SaturnEstate_6.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d8650a3ee96f42d2a44e_Thumbnail_Realestatoe_6.jpg',
     content: [
       'Biophilic architecture, carbon-neutral residential materials, and integrated wellness suites are defining the pinnacle of new construction.',
     ],
@@ -76,7 +76,7 @@ export default function BlogPostPage({ params }: { params: { slug: string } }) {
     title: 'Real Estate Article',
     category: 'Insights',
     readTime: '5 min read',
-    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d0164eb02bed57e36530_Thumbnail_SaturnEstate_12.jpg',
+    image: 'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d0164eb02bed57e36530_Thumbnail_Realestatoe_12.jpg',
     content: ['Explore insights and strategies from our team of real estate experts.'],
   };
 

@@ -74,7 +74,7 @@ export default function AboutPage() {
 
           <div className="rounded-2xl overflow-hidden shadow-2xl max-w-5xl mx-auto">
             <Image
-              src="https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522b0b43cc18faf8eb1ed70_SaturnEstate_1.jpg"
+              src="https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522b0b43cc18faf8eb1ed70_Realestatoe_1.jpg"
               alt="Saturn Estate Building"
               width={1600}
               height={900}
