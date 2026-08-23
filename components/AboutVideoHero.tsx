@@ -134,8 +134,8 @@ export default function AboutVideoHero() {
         <div className="absolute inset-0 w-full h-full pointer-events-none select-none">
           <video
             ref={videoRef}
-            src="/videos/about-hero-scrub.mp4"
-            poster="/videos/about-hero-poster.jpg"
+            src="/videos/hero-scrub.mp4"
+            poster="/videos/hero-poster.jpg"
             muted
             playsInline
             preload="auto"
