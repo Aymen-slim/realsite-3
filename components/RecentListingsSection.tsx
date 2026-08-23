@@ -1,5 +1,14 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const listings = [
   {
@@ -47,34 +56,74 @@ const listings = [
 ];
 
 export default function RecentListingsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Header Animation
+      gsap.from(headerRef.current, {
+        scrollTrigger: {
+          trigger: headerRef.current,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+      });
+
+      // Cards Stagger Animation
+      if (cardsRef.current) {
+        gsap.from(cardsRef.current.children, {
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+          y: 50,
+          opacity: 0,
+          scale: 0.96,
+          stagger: 0.18,
+          duration: 0.9,
+          ease: 'power3.out',
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="bg-white py-16 md:py-24 border-t border-brand-stroke/40">
+    <section ref={sectionRef} className="bg-white py-20 md:py-28 border-t border-brand-stroke/30 overflow-hidden">
       <div className="max-w-[80rem] mx-auto px-[5%]">
         {/* Section Header */}
-        <div className="mb-12 md:mb-16">
-          <h2 className="text-2xl sm:text-3xl md:text-[32px] font-bold text-black">
+        <div ref={headerRef} className="mb-12 md:mb-16">
+          <h2 className="text-3xl sm:text-4xl md:text-[36px] font-bold text-[#1d1d1f] tracking-tight">
             Recent Listing
           </h2>
         </div>
 
         {/* Listings Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {listings.map((listing, idx) => (
             <Link
               key={idx}
               href={`/listing/${listing.slug}`}
-              className="group block border border-brand-stroke rounded-xl p-4 bg-white transition-all duration-300 hover:shadow-xl hover:-translate-y-1"
+              className="group block border border-brand-stroke/70 rounded-2xl p-4 bg-white transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-brand-blue/30"
             >
               {/* Card Image Wrapper */}
-              <div className="relative w-full aspect-[4/3] rounded-lg overflow-hidden mb-4 bg-gray-100">
+              <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-gray-100">
                 <Image
                   src={listing.image}
                   alt={listing.title}
                   fill
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
-                  className="object-cover transition-transform duration-500 group-hover:scale-105"
+                  className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
-                <span className="absolute bottom-3 left-3 bg-brand-blue-tag text-black text-xs font-semibold px-3 py-1 rounded shadow-sm">
+                <span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md text-black text-xs font-semibold px-3.5 py-1 rounded-md shadow-md">
                   {listing.tag}
                 </span>
               </div>
@@ -83,7 +132,7 @@ export default function RecentListingsSection() {
               <div className="text-brand-text-dark text-xs sm:text-sm mb-1 font-normal">
                 {listing.address}
               </div>
-              <h3 className="text-lg sm:text-xl font-bold text-black group-hover:text-brand-blue transition-colors mb-2">
+              <h3 className="text-lg sm:text-xl font-bold text-[#1d1d1f] group-hover:text-brand-blue transition-colors mb-2">
                 {listing.title}
               </h3>
               <p className="text-brand-text-dark text-sm leading-relaxed line-clamp-2 mb-4">
@@ -91,12 +140,12 @@ export default function RecentListingsSection() {
               </p>
 
               {/* Price */}
-              <div className="text-lg font-bold text-black mb-4">
+              <div className="text-lg font-bold text-[#1d1d1f] mb-4">
                 {listing.price}
               </div>
 
               {/* Specs Footer */}
-              <div className="pt-3 border-t border-brand-stroke flex items-center gap-3 text-xs sm:text-sm text-brand-text-dark font-medium">
+              <div className="pt-3 border-t border-brand-stroke/60 flex items-center gap-3 text-xs sm:text-sm text-brand-text-dark font-medium">
                 <div className="flex items-center gap-1">
                   <span>{listing.rooms}</span>
                   <span>Rooms</span>
@@ -117,10 +166,10 @@ export default function RecentListingsSection() {
         </div>
 
         {/* View All Button */}
-        <div className="mt-12 md:mt-16 text-center">
+        <div className="mt-14 md:mt-20 text-center">
           <Link
             href="/listing"
-            className="inline-flex items-center justify-center bg-brand-blue-tag text-black hover:bg-brand-blue hover:text-white text-sm font-semibold px-8 py-3 rounded-full transition-all duration-200 shadow-sm"
+            className="inline-flex items-center justify-center bg-brand-blue-tag/80 hover:bg-brand-blue text-black hover:text-white text-sm font-semibold px-9 py-3.5 rounded-full transition-all duration-300 shadow-md hover:scale-105"
           >
             View all
           </Link>

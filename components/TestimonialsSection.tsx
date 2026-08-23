@@ -1,4 +1,13 @@
+'use client';
+
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const testimonials = [
   {
@@ -52,12 +61,52 @@ const testimonials = [
 ];
 
 export default function TestimonialsSection() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const headerRef = useRef<HTMLDivElement>(null);
+  const cardsRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const ctx = gsap.context(() => {
+      // Header Animation
+      gsap.from(headerRef.current, {
+        scrollTrigger: {
+          trigger: headerRef.current,
+          start: 'top 85%',
+          toggleActions: 'play none none reverse',
+        },
+        y: 40,
+        opacity: 0,
+        duration: 0.8,
+        ease: 'power3.out',
+      });
+
+      // Cards Stagger Animation with subtle blur-to-clear effect
+      if (cardsRef.current) {
+        gsap.from(cardsRef.current.children, {
+          scrollTrigger: {
+            trigger: cardsRef.current,
+            start: 'top 80%',
+            toggleActions: 'play none none reverse',
+          },
+          y: 40,
+          opacity: 0,
+          scale: 0.96,
+          stagger: 0.12,
+          duration: 0.9,
+          ease: 'power3.out',
+        });
+      }
+    }, sectionRef);
+
+    return () => ctx.revert();
+  }, []);
+
   return (
-    <section className="bg-white py-16 md:py-24 border-t border-brand-stroke/40">
+    <section ref={sectionRef} className="bg-white py-20 md:py-28 border-t border-brand-stroke/30 overflow-hidden">
       <div className="max-w-[80rem] mx-auto px-[5%]">
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
-          <h2 className="text-3xl sm:text-4xl md:text-[40px] font-bold text-black mb-3">
+        <div ref={headerRef} className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
+          <h2 className="text-3xl sm:text-4xl md:text-[40px] font-bold text-[#1d1d1f] mb-3 tracking-tight">
             Customer testimonials
           </h2>
           <p className="text-brand-text-dark text-base md:text-lg">
@@ -65,15 +114,15 @@ export default function TestimonialsSection() {
           </p>
         </div>
 
-        {/* Testimonials Grid / Columns */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        {/* Testimonials Grid */}
+        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((item, idx) => (
             <div
               key={idx}
-              className="border border-brand-stroke rounded-xl p-6 md:p-8 bg-white flex flex-col justify-between transition-all duration-300 hover:shadow-lg"
+              className="border border-brand-stroke/60 rounded-2xl p-7 md:p-8 bg-white flex flex-col justify-between transition-all duration-500 hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-blue/30"
             >
               {/* Quote */}
-              <p className="text-sm md:text-[15px] leading-relaxed text-black mb-6 font-normal">
+              <p className="text-sm md:text-[15px] leading-relaxed text-[#1d1d1f] mb-6 font-normal">
                 {item.quote}
               </p>
 
@@ -89,7 +138,7 @@ export default function TestimonialsSection() {
                   />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-black text-sm">
+                  <h4 className="font-semibold text-[#1d1d1f] text-sm">
                     {item.name}
                   </h4>
                   <p className="text-xs text-brand-text-dark">{item.location}</p>
