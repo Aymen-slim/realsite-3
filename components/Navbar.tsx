@@ -10,8 +10,7 @@ export default function Navbar() {
 
   useEffect(() => {
     const checkScrollPosition = () => {
-      // The hero video section is pinned for 450% scroll distance (approx 4.5 * viewport height)
-      const heroThreshold = typeof window !== 'undefined' ? window.innerHeight * 4.2 : 3000;
+      const heroThreshold = typeof window !== 'undefined' ? window.innerHeight * 3.2 : 2500;
       if (window.scrollY > heroThreshold) {
         setIsPastHeader(true);
       } else {
@@ -31,14 +30,14 @@ export default function Navbar() {
 
   return (
     <header
-      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out ${
+      className={`fixed top-0 left-0 w-full z-50 transition-all duration-500 ease-out pointer-events-none ${
         isPastHeader
           ? 'py-3 px-[3%]'
           : 'py-5 px-0 bg-transparent'
       }`}
     >
       <div
-        className={`max-w-[80rem] mx-auto px-[5%] flex items-center justify-between transition-all duration-500 ease-out ${
+        className={`max-w-[80rem] mx-auto px-[5%] flex items-center justify-between transition-all duration-500 ease-out pointer-events-auto ${
           isPastHeader
             ? 'bg-white/70 backdrop-blur-2xl border border-white/60 shadow-[0_10px_35px_rgba(0,0,0,0.07)] ring-1 ring-black/5 py-2.5 rounded-full'
             : 'bg-transparent py-0'
@@ -130,7 +129,7 @@ export default function Navbar() {
       {/* Mobile Liquid Glass Drawer */}
       {mobileMenuOpen && (
         <div
-          className={`md:hidden mx-[3%] mt-3 px-6 py-6 rounded-2xl flex flex-col space-y-3 animate-slide-in-0-4s shadow-2xl transition-all duration-300 ${
+          className={`md:hidden mx-[3%] mt-3 px-6 py-6 rounded-2xl flex flex-col space-y-3 animate-slide-in-0-4s shadow-2xl transition-all duration-300 pointer-events-auto ${
             isPastHeader
               ? 'bg-white/90 backdrop-blur-2xl border border-white/80 text-black'
               : 'bg-black/80 backdrop-blur-2xl border border-white/15 text-white'
