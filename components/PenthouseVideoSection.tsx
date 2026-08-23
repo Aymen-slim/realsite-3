@@ -125,41 +125,39 @@ export default function PenthouseVideoSection() {
     <div
       ref={containerRef}
       style={{ touchAction: 'pan-y' }}
-      className={`relative w-full h-[100dvh] overflow-hidden select-none touch-pan-y ${
-        videoError ? 'bg-gradient-to-b from-brand-blue via-brand-blue-light to-brand-bg-gray' : 'bg-transparent'
-      }`}
+      className="relative w-full h-[100dvh] flex items-center justify-center py-4 sm:py-8 px-[3%] sm:px-[5%] bg-white select-none touch-pan-y"
     >
-      {/* Video Background Layer - pointer-events-none ensures touch scrolls the page */}
-      {!videoError && (
-        <div className="absolute inset-0 w-full h-full pointer-events-none select-none">
-          <video
-            ref={videoRef}
-            src="/videos/penthouse-scrub.mp4"
-            poster="/videos/penthouse-poster.jpg"
-            muted
-            playsInline
-            preload="auto"
-            onError={() => setVideoError(true)}
-            className="w-full h-full object-cover pointer-events-none select-none"
-          />
-        </div>
-      )}
+      {/* Framed Showcase Card Container (Not full-screen) */}
+      <div className="relative w-full max-w-[80rem] h-[86vh] sm:h-[88vh] rounded-3xl sm:rounded-[2.5rem] overflow-hidden shadow-[0_25px_70px_rgba(0,0,0,0.22)] border border-black/10 bg-slate-950 flex flex-col justify-between p-6 sm:p-10 md:p-12">
+        {/* Video Background Layer inside the framed card */}
+        {!videoError && (
+          <div className="absolute inset-0 w-full h-full pointer-events-none select-none">
+            <video
+              ref={videoRef}
+              src="/videos/penthouse-scrub.mp4"
+              poster="/videos/penthouse-poster.jpg"
+              muted
+              playsInline
+              preload="auto"
+              onError={() => setVideoError(true)}
+              className="w-full h-full object-cover pointer-events-none select-none"
+            />
+          </div>
+        )}
 
-      {/* Fallback Gradient if video is missing/error */}
-      {videoError && (
-        <div className="absolute inset-0 bg-gradient-to-b from-brand-blue to-brand-bg-gray pointer-events-none" />
-      )}
+        {/* Fallback Gradient if video is missing/error */}
+        {videoError && (
+          <div className="absolute inset-0 bg-gradient-to-b from-brand-blue to-brand-bg-gray pointer-events-none" />
+        )}
 
-      {/* Dark Subtle Ambient Vignette Overlay */}
-      <div className="absolute inset-0 bg-black/30 pointer-events-none" />
+        {/* Dark Subtle Ambient Vignette Overlay */}
+        <div className="absolute inset-0 bg-black/30 pointer-events-none" />
 
-      {/* Interactive Overlays */}
-      <div className="relative z-10 w-full h-full max-w-[80rem] mx-auto px-[5%] flex flex-col justify-between pt-24 pb-8 md:pt-28 md:pb-12 pointer-events-none">
         {/* Top spacer */}
-        <div className="h-2 md:h-4 pointer-events-none" />
+        <div className="relative z-10 h-2 md:h-4 pointer-events-none" />
 
         {/* Staged Narrative Sections */}
-        <div className="relative flex-1 flex items-center justify-center min-h-[260px] md:min-h-[320px] pointer-events-none">
+        <div className="relative z-10 flex-1 flex items-center justify-center min-h-[240px] md:min-h-[300px] pointer-events-none">
           {/* Stage 1 (0% - 25%) */}
           <div
             style={{
@@ -262,6 +260,9 @@ export default function PenthouseVideoSection() {
             </div>
           </div>
         </div>
+
+        {/* Bottom spacer */}
+        <div className="relative z-10 h-2 md:h-4 pointer-events-none" />
       </div>
     </div>
   );
