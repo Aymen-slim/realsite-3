@@ -1,13 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const features = [
   {
@@ -32,61 +26,48 @@ const features = [
 
 export default function FeaturesSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header Animation
-      gsap.from(headerRef.current, {
-        scrollTrigger: {
-          trigger: headerRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-      });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.05, rootMargin: '50px' }
+    );
 
-      // Feature Cards Stagger Animation
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.children, {
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
-          y: 50,
-          opacity: 0,
-          scale: 0.95,
-          stagger: 0.2,
-          duration: 0.9,
-          ease: 'power3.out',
-        });
-      }
-    }, sectionRef);
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
 
-    return () => ctx.revert();
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section ref={sectionRef} className="bg-white py-20 md:py-28 overflow-hidden">
       <div className="max-w-[80rem] mx-auto px-[5%]">
         {/* Section Header */}
-        <div ref={headerRef} className="text-center max-w-3xl mx-auto mb-14 md:mb-20">
+        <div
+          className={`text-center max-w-3xl mx-auto mb-14 md:mb-20 transition-all duration-700 ease-out ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <h2 className="text-3xl sm:text-4xl md:text-[36px] font-bold text-[#1d1d1f] tracking-tight">
             Diverse Properties, Infinite Possibilities
           </h2>
         </div>
 
         {/* Feature Cards Grid */}
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-12">
           {features.map((feature, idx) => (
             <div
               key={idx}
-              className="group flex flex-col items-center text-center p-8 rounded-2xl transition-all duration-500 hover:bg-slate-50/80 hover:shadow-xl hover:-translate-y-1.5 border border-transparent hover:border-black/5"
+              style={{ transitionDelay: `${idx * 150}ms` }}
+              className={`group flex flex-col items-center text-center p-8 rounded-2xl transition-all duration-700 ease-out hover:bg-slate-50/80 hover:shadow-xl hover:-translate-y-1.5 border border-transparent hover:border-black/5 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
             >
               <div className="mb-6 p-4 rounded-2xl bg-brand-bg-gray/50 transition-transform duration-500 group-hover:scale-110 group-hover:rotate-2">
                 <Image

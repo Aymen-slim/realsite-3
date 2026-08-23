@@ -1,14 +1,8 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const listings = [
   {
@@ -57,62 +51,49 @@ const listings = [
 
 export default function RecentListingsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header Animation
-      gsap.from(headerRef.current, {
-        scrollTrigger: {
-          trigger: headerRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-      });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.05, rootMargin: '50px' }
+    );
 
-      // Cards Stagger Animation
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.children, {
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
-          y: 50,
-          opacity: 0,
-          scale: 0.96,
-          stagger: 0.18,
-          duration: 0.9,
-          ease: 'power3.out',
-        });
-      }
-    }, sectionRef);
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
 
-    return () => ctx.revert();
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section ref={sectionRef} className="bg-white py-20 md:py-28 border-t border-brand-stroke/30 overflow-hidden">
       <div className="max-w-[80rem] mx-auto px-[5%]">
         {/* Section Header */}
-        <div ref={headerRef} className="mb-12 md:mb-16">
+        <div
+          className={`mb-12 md:mb-16 transition-all duration-700 ease-out ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <h2 className="text-3xl sm:text-4xl md:text-[36px] font-bold text-[#1d1d1f] tracking-tight">
             Recent Listing
           </h2>
         </div>
 
         {/* Listings Grid */}
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
           {listings.map((listing, idx) => (
             <Link
               key={idx}
               href={`/listing/${listing.slug}`}
-              className="group block border border-brand-stroke/70 rounded-2xl p-4 bg-white transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 hover:border-brand-blue/30"
+              style={{ transitionDelay: `${idx * 150}ms` }}
+              className={`group block border border-brand-stroke/70 rounded-2xl p-4 bg-white transition-all duration-700 ease-out hover:shadow-2xl hover:-translate-y-2 hover:border-brand-blue/30 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
             >
               {/* Card Image Wrapper */}
               <div className="relative w-full aspect-[4/3] rounded-xl overflow-hidden mb-4 bg-gray-100">
@@ -166,7 +147,11 @@ export default function RecentListingsSection() {
         </div>
 
         {/* View All Button */}
-        <div className="mt-14 md:mt-20 text-center">
+        <div
+          className={`mt-14 md:mt-20 text-center transition-all duration-700 ease-out delay-300 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-6'
+          }`}
+        >
           <Link
             href="/listing"
             className="inline-flex items-center justify-center bg-brand-blue-tag/80 hover:bg-brand-blue text-black hover:text-white text-sm font-semibold px-9 py-3.5 rounded-full transition-all duration-300 shadow-md hover:scale-105"

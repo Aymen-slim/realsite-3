@@ -1,40 +1,36 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 export default function CtaSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const contentRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      gsap.from(contentRef.current, {
-        scrollTrigger: {
-          trigger: sectionRef.current,
-          start: 'top 80%',
-          toggleActions: 'play none none reverse',
-        },
-        scale: 0.94,
-        y: 40,
-        opacity: 0,
-        duration: 1,
-        ease: 'power3.out',
-      });
-    }, sectionRef);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.05, rootMargin: '50px' }
+    );
 
-    return () => ctx.revert();
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section ref={sectionRef} className="bg-brand-blue py-20 md:py-28 text-white overflow-hidden">
-      <div ref={contentRef} className="max-w-[48rem] mx-auto px-[5%] text-center">
+      <div
+        className={`max-w-[48rem] mx-auto px-[5%] text-center transition-all duration-700 ease-out ${
+          isVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-8'
+        }`}
+      >
         {/* Title */}
         <h2 className="text-3xl sm:text-4xl md:text-[44px] font-bold leading-tight mb-5 tracking-tight">
           Your Dream Home Awaits – Get Started Now

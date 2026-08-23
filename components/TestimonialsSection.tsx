@@ -1,13 +1,7 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Image from 'next/image';
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-if (typeof window !== 'undefined') {
-  gsap.registerPlugin(ScrollTrigger);
-}
 
 const testimonials = [
   {
@@ -62,50 +56,34 @@ const testimonials = [
 
 export default function TestimonialsSection() {
   const sectionRef = useRef<HTMLElement>(null);
-  const headerRef = useRef<HTMLDivElement>(null);
-  const cardsRef = useRef<HTMLDivElement>(null);
+  const [isVisible, setIsVisible] = useState(false);
 
   useEffect(() => {
-    const ctx = gsap.context(() => {
-      // Header Animation
-      gsap.from(headerRef.current, {
-        scrollTrigger: {
-          trigger: headerRef.current,
-          start: 'top 85%',
-          toggleActions: 'play none none reverse',
-        },
-        y: 40,
-        opacity: 0,
-        duration: 0.8,
-        ease: 'power3.out',
-      });
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setIsVisible(true);
+        }
+      },
+      { threshold: 0.05, rootMargin: '50px' }
+    );
 
-      // Cards Stagger Animation with subtle blur-to-clear effect
-      if (cardsRef.current) {
-        gsap.from(cardsRef.current.children, {
-          scrollTrigger: {
-            trigger: cardsRef.current,
-            start: 'top 80%',
-            toggleActions: 'play none none reverse',
-          },
-          y: 40,
-          opacity: 0,
-          scale: 0.96,
-          stagger: 0.12,
-          duration: 0.9,
-          ease: 'power3.out',
-        });
-      }
-    }, sectionRef);
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
 
-    return () => ctx.revert();
+    return () => observer.disconnect();
   }, []);
 
   return (
     <section ref={sectionRef} className="bg-white py-20 md:py-28 border-t border-brand-stroke/30 overflow-hidden">
       <div className="max-w-[80rem] mx-auto px-[5%]">
         {/* Section Header */}
-        <div ref={headerRef} className="text-center max-w-2xl mx-auto mb-16 md:mb-20">
+        <div
+          className={`text-center max-w-2xl mx-auto mb-16 md:mb-20 transition-all duration-700 ease-out ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+          }`}
+        >
           <h2 className="text-3xl sm:text-4xl md:text-[40px] font-bold text-[#1d1d1f] mb-3 tracking-tight">
             Customer testimonials
           </h2>
@@ -115,11 +93,14 @@ export default function TestimonialsSection() {
         </div>
 
         {/* Testimonials Grid */}
-        <div ref={cardsRef} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
           {testimonials.map((item, idx) => (
             <div
               key={idx}
-              className="border border-brand-stroke/60 rounded-2xl p-7 md:p-8 bg-white flex flex-col justify-between transition-all duration-500 hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-blue/30"
+              style={{ transitionDelay: `${idx * 100}ms` }}
+              className={`border border-brand-stroke/60 rounded-2xl p-7 md:p-8 bg-white flex flex-col justify-between transition-all duration-700 ease-out hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-blue/30 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
             >
               {/* Quote */}
               <p className="text-sm md:text-[15px] leading-relaxed text-[#1d1d1f] mb-6 font-normal">
