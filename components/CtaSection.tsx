@@ -38,7 +38,7 @@ export default function CtaSection() {
 
         {/* Subtitle */}
         <p className="text-base md:text-lg text-white/95 leading-relaxed mb-10 max-w-2xl mx-auto font-normal">
-          Are you ready to embark on your real estate journey? Whether you&apos;re buying, selling, investing, or simply exploring the market, we&apos;re here to make it happen for you. Discover how Real Estatoe can turn your real estate dreams into reality.
+          Are you ready to embark on your real estate journey? Whether you&apos;re buying, selling, investing, or simply exploring the market, we&apos;re here to make it happen for you. Discover how Saturn Estate can turn your real estate dreams into reality.
         </p>
 
         {/* Action Buttons */}

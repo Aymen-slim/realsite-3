@@ -170,7 +170,7 @@ export default function AppleVideoHero() {
               Your Home Search, Simplified – Explore with Us!
             </h1>
             <p className="text-white/95 text-sm sm:text-base md:text-xl leading-relaxed mb-6 sm:mb-8 max-w-2xl mx-auto font-normal drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)] pointer-events-none">
-              Welcome to Real Estatoe, where your journey to finding the perfect home begins. Whether you&apos;re searching for a waterfront villa, a penthouse, or an investment estate.
+              Welcome to Saturn Estate, where your journey to finding the perfect home begins. Whether you&apos;re searching for a waterfront villa, a penthouse, or an investment estate.
             </p>
             <div className="flex flex-wrap items-center justify-center gap-3 sm:gap-4 pointer-events-auto">
               <Link
@@ -254,26 +254,6 @@ export default function AppleVideoHero() {
                 Contact An Advisor
               </Link>
             </div>
-          </div>
-        </div>
-
-        {/* Bottom Scrub Pill & Progress Indicator */}
-        <div className="flex items-center justify-between pointer-events-none border-t border-white/20 pt-3 sm:pt-4">
-          <div className="text-[10px] sm:text-xs text-white/80 font-mono tracking-wider drop-shadow">
-            SCROLL TO EXPLORE
-          </div>
-
-          {/* Interactive Progress Bar */}
-          <div className="flex items-center gap-2 sm:gap-3 bg-black/30 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-full border border-white/20 shadow-lg pointer-events-auto">
-            <div className="w-16 sm:w-28 md:w-36 h-1 sm:h-1.5 bg-white/20 rounded-full overflow-hidden">
-              <div
-                className="h-full bg-white transition-all duration-75 ease-out rounded-full"
-                style={{ width: `${Math.round(progress * 100)}%` }}
-              />
-            </div>
-            <span className="text-[10px] sm:text-xs font-mono text-white/90">
-              {Math.round(progress * 100)}%
-            </span>
           </div>
         </div>
       </div>

@@ -13,7 +13,7 @@ export default function InstructionPage() {
           </h1>
 
           <p className="text-base sm:text-lg leading-relaxed">
-            Welcome to the documentation guide for managing Real Estatoe. Below you will find step-by-step instructions on updating property listings, publishing market insights, and configuring communication channels.
+            Welcome to the documentation guide for managing Saturn Estate. Below you will find step-by-step instructions on updating property listings, publishing market insights, and configuring communication channels.
           </p>
 
           <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Managing Property Listings</h2>

@@ -13,7 +13,7 @@ export default function HeroSection() {
 
           {/* Subtitle / Description */}
           <p className="text-white text-base md:text-lg leading-relaxed mb-8 max-w-2xl mx-auto font-normal opacity-95 animate-slide-in-0-8s">
-            Welcome to Real Estatoe, where your journey to finding the perfect home begins. Whether you&apos;re searching for a cozy apartment, a spacious family house, or an investment property, we have the expertise and resources to make your vision a reality.
+            Welcome to Saturn Estate, where your journey to finding the perfect home begins. Whether you&apos;re searching for a cozy apartment, a spacious family house, or an investment property, we have the expertise and resources to make your vision a reality.
           </p>
 
           {/* Dual Action Buttons */}

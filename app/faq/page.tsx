@@ -5,7 +5,7 @@ import CtaSection from '@/components/CtaSection';
 
 const faqs = [
   {
-    q: 'How do I start the process of buying a home with Real Estatoe?',
+    q: 'How do I start the process of buying a home with Saturn Estate?',
     a: 'To begin the home-buying process, simply reach out to us via phone, email, or our website contact form. One of our experienced agents will schedule a consultation to discuss your needs and goals.',
   },
   {

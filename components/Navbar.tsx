@@ -2,7 +2,6 @@
 
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -43,20 +42,18 @@ export default function Navbar() {
             : 'bg-transparent py-0'
         }`}
       >
-        {/* Logo */}
-        <Link href="/" className="flex-shrink-0 transition-opacity hover:opacity-90">
-          <Image
-            src={
-              isPastHeader
-                ? 'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/652248d022d772ff9b03a374_Logo_2.png'
-                : 'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/652248cedcc164cb317cf729_Logo_1.png'
-            }
-            alt="Real Estatoe Logo"
-            width={139}
-            height={36}
-            className="w-[135px] sm:w-[139px] h-auto drop-shadow-sm transition-all duration-300"
-            priority
-          />
+        {/* Saturn Estate Logo */}
+        <Link href="/" className="flex-shrink-0 transition-opacity hover:opacity-90 flex items-center space-x-2.5">
+          <div className={`w-8 h-8 rounded-full flex items-center justify-center font-bold text-sm transition-colors duration-300 ${
+            isPastHeader ? 'bg-brand-blue text-white shadow-sm' : 'bg-white text-black shadow-md'
+          }`}>
+            S
+          </div>
+          <span className={`text-xl sm:text-2xl font-bold tracking-tight transition-colors duration-300 ${
+            isPastHeader ? 'text-[#1d1d1f]' : 'text-white drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
+          }`}>
+            Saturn Estate
+          </span>
         </Link>
 
         {/* Desktop Nav Links */}

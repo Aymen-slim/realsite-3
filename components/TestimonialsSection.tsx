@@ -6,7 +6,7 @@ import Image from 'next/image';
 const testimonials = [
   {
     quote:
-      '"We couldn\'t have asked for a better experience with Real Estatoe. Their expertise and dedication made our home-buying process smooth and stress-free. They found us our dream home and negotiated a great deal. Highly recommended!"',
+      '"We couldn\'t have asked for a better experience with Saturn Estate. Their expertise and dedication made our home-buying process smooth and stress-free. They found us our dream home and negotiated a great deal. Highly recommended!"',
     name: 'John',
     location: 'Lives in New York',
     avatar:
@@ -14,7 +14,7 @@ const testimonials = [
   },
   {
     quote:
-      '"I can\'t thank Real Estatoe enough for helping me find the perfect rental property. They listened to my preferences and found me a beautiful apartment within my budget. Their attention to detail and commitment to customer satisfaction truly stand out."',
+      '"I can\'t thank Saturn Estate enough for helping me find the perfect rental property. They listened to my preferences and found me a beautiful apartment within my budget. Their attention to detail and commitment to customer satisfaction truly stand out."',
     name: 'Maria H',
     location: 'Lives in San Fransico',
     avatar:
@@ -22,7 +22,7 @@ const testimonials = [
   },
   {
     quote:
-      '"I recently sold my property with Real Estatoe, and I was impressed by their professionalism and market knowledge. They went above and beyond to showcase my home and secure a quick sale at a great price. Thank you!"',
+      '"I recently sold my property with Saturn Estate, and I was impressed by their professionalism and market knowledge. They went above and beyond to showcase my home and secure a quick sale at a great price. Thank you!"',
     name: 'Sarah L',
     location: 'Lives in San Diego',
     avatar:
@@ -30,7 +30,7 @@ const testimonials = [
   },
   {
     quote:
-      '"Selling my property through Real Estatoe was a breeze. Their team\'s marketing strategies and negotiation skills were impressive. I was kept informed at every step, and my property sold quickly. I highly recommend their services."',
+      '"Selling my property through Saturn Estate was a breeze. Their team\'s marketing strategies and negotiation skills were impressive. I was kept informed at every step, and my property sold quickly. I highly recommend their services."',
     name: 'Whitney K',
     location: 'Lives in Michigan',
     avatar:
@@ -38,7 +38,7 @@ const testimonials = [
   },
   {
     quote:
-      '"Working with Real Estatoe was a pleasure from start to finish. Their agents were attentive to our needs, patient with our questions, and provided valuable insights into the local market. We\'re now happily settled in our new home, all thanks to them."',
+      '"Working with Saturn Estate was a pleasure from start to finish. Their agents were attentive to our needs, patient with our questions, and provided valuable insights into the local market. We\'re now happily settled in our new home, all thanks to them."',
     name: 'David',
     location: 'Lives in New York',
     avatar:
@@ -46,7 +46,7 @@ const testimonials = [
   },
   {
     quote:
-      '"We had a fantastic experience with Real Estatoe when selling our family home. Their knowledge of the local market was invaluable, and their dedication to getting us the best deal was evident throughout the process. We couldn\'t be happier with the outcome."',
+      '"We had a fantastic experience with Saturn Estate when selling our family home. Their knowledge of the local market was invaluable, and their dedication to getting us the best deal was evident throughout the process. We couldn\'t be happier with the outcome."',
     name: 'Susan',
     location: 'Lives in Dallas',
     avatar:

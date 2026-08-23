@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
 
           <div className="space-y-6 text-brand-text-dark text-base sm:text-lg leading-relaxed">
             <p>
-              At Real Estatoe, we are committed to protecting your personal information and privacy. This Privacy Policy describes how we collect, use, and share information when you interact with our website and services.
+              At Saturn Estate, we are committed to protecting your personal information and privacy. This Privacy Policy describes how we collect, use, and share information when you interact with our website and services.
             </p>
             <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Information We Collect</h2>
             <p>

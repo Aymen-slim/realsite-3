@@ -10,7 +10,7 @@ const lato = Lato({
 });
 
 export const metadata: Metadata = {
-  title: "Real Estatoe - Modern Waterfront Properties & Estates",
+  title: "Saturn Estate - Modern Waterfront Properties & Estates",
   description:
     "Explore luxury waterfront properties available for sale or rental, featuring intuitive navigation and stunning visuals. Streamlined property listings to help you find your dream home.",
   icons: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     apple: "https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/65267444c0f9ad2654230fd4_Webclip-min.jpg",
   },
   openGraph: {
-    title: "Real Estatoe - Modern Waterfront Properties & Estates",
+    title: "Saturn Estate - Modern Waterfront Properties & Estates",
     description:
       "Explore luxury waterfront properties available for sale or rental, featuring intuitive navigation and stunning visuals.",
     type: "website",

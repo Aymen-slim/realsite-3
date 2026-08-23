@@ -23,14 +23,13 @@ export default function Footer() {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 pb-16">
           {/* Left Column (Newsletter) */}
           <div className="lg:col-span-5 max-w-md">
-            <Link href="/" className="inline-block mb-6">
-              <Image
-                src="https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/652248d022d772ff9b03a374_Logo_2.png"
-                alt="Real Estatoe Logo"
-                width={159}
-                height={40}
-                className="w-[159px] h-auto"
-              />
+            <Link href="/" className="inline-flex items-center space-x-2.5 mb-6">
+              <div className="w-8 h-8 rounded-full bg-brand-blue text-white flex items-center justify-center font-bold text-sm shadow-sm">
+                S
+              </div>
+              <span className="text-2xl font-bold tracking-tight text-[#1d1d1f]">
+                Saturn Estate
+              </span>
             </Link>
 
             <p className="text-brand-text-dark text-sm sm:text-base mb-6">

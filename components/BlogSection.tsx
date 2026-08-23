@@ -11,9 +11,9 @@ const blogs = [
     category: 'Property',
     readTime: '7 min read',
     excerpt:
-      "Planning to sell your home? Real Estatoe offers valuable insights into home renovations that can significantly increase your property's value",
+      "Planning to sell your home? Saturn Estate offers valuable insights into home renovations that can significantly increase your property's value",
     image:
-      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d0164eb02bed57e36530_Thumbnail_Realestatoe_12.jpg',
+      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523d0164eb02bed57e36530_Thumbnail_SaturnEstate_12.jpg',
     slug: 'boost-your-home-value-with-these-renovation-ideas',
   },
   {
@@ -21,9 +21,9 @@ const blogs = [
     category: 'Investment',
     readTime: '6 min read',
     excerpt:
-      "Our experts at Real Estatoe share their top 10 tips to help first-time homebuyers navigate the process with confidence. From budgeting to negotiating, we've got you covered.",
+      "Our experts at Saturn Estate share their top 10 tips to help first-time homebuyers navigate the process with confidence. From budgeting to negotiating, we've got you covered.",
     image:
-      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523900ebea7372ec0322796_Thumbnail_Realestatoe_11.jpg',
+      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523900ebea7372ec0322796_Thumbnail_SaturnEstate_11.jpg',
     slug: 'investing-in-real-estate-a-beginners-guide',
   },
   {
@@ -31,9 +31,9 @@ const blogs = [
     category: 'Tips',
     readTime: '5 min read',
     excerpt:
-      "Our experts at Real Estatoe share their top 10 tips to help first-time homebuyers navigate the process with confidence. From budgeting to negotiating, we've got you covered.",
+      "Our experts at Saturn Estate share their top 10 tips to help first-time homebuyers navigate the process with confidence. From budgeting to negotiating, we've got you covered.",
     image:
-      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523898daeeb16df64803930_Thumbnail_Realestatoe_10.jpg',
+      'https://cdn.prod.website-files.com/652351963246e2e5ccf5e787/6523898daeeb16df64803930_Thumbnail_SaturnEstate_10.jpg',
     slug: 'top-10-tips-for-first-time-homebuyers',
   },
 ];

@@ -52,7 +52,7 @@ export default function AboutPage() {
       <section className="bg-brand-blue pt-36 pb-20 md:pt-44 md:pb-28 text-white text-center">
         <div className="max-w-[80rem] mx-auto px-[5%]">
           <h1 className="text-3xl sm:text-5xl md:text-6xl font-bold tracking-tight mb-4 max-w-4xl mx-auto">
-            Welcome to Real Estatoe - Your Trusted Real Estate Partner
+            Welcome to Saturn Estate - Your Trusted Real Estate Partner
           </h1>
           <p className="text-base sm:text-xl text-white/90 max-w-2xl mx-auto mb-8 font-normal">
             With a commitment to excellence and a passion for real estate, we are here to guide you every step of the way.
@@ -74,8 +74,8 @@ export default function AboutPage() {
 
           <div className="rounded-2xl overflow-hidden shadow-2xl max-w-5xl mx-auto">
             <Image
-              src="https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522b0b43cc18faf8eb1ed70_Realestatoe_1.jpg"
-              alt="Real Estatoe Building"
+              src="https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522b0b43cc18faf8eb1ed70_SaturnEstate_1.jpg"
+              alt="Saturn Estate Building"
               width={1600}
               height={900}
               className="w-full h-auto object-cover"
@@ -93,7 +93,7 @@ export default function AboutPage() {
               Redefining Real Estate Excellence
             </h2>
             <p className="text-brand-text-dark text-base md:text-lg leading-relaxed mb-4">
-              At Real Estatoe, our vision is simple yet powerful: we aspire to redefine real estate excellence. We envision a future where every real estate transaction is seamless, stress-free, and tailored to our clients&apos; unique needs.
+              At Saturn Estate, our vision is simple yet powerful: we aspire to redefine real estate excellence. We envision a future where every real estate transaction is seamless, stress-free, and tailored to our clients&apos; unique needs.
             </p>
             <p className="text-brand-text-dark text-base md:text-lg leading-relaxed">
               Our goal is to set new standards in the industry by continuously innovating, embracing technology, and delivering unparalleled value.

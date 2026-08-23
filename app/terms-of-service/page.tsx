@@ -14,7 +14,7 @@ export default function TermsOfServicePage() {
 
           <div className="space-y-6 text-brand-text-dark text-base sm:text-lg leading-relaxed">
             <p>
-              Welcome to Real Estatoe. By accessing or using our website, listings, and advisory services, you agree to comply with and be bound by the following terms and conditions.
+              Welcome to Saturn Estate. By accessing or using our website, listings, and advisory services, you agree to comply with and be bound by the following terms and conditions.
             </p>
             <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Use of Website and Listings</h2>
             <p>
@@ -22,11 +22,11 @@ export default function TermsOfServicePage() {
             </p>
             <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Intellectual Property</h2>
             <p>
-              All content, photography, branding, and layouts are the exclusive intellectual property of Real Estatoe and protected under applicable copyright laws.
+              All content, photography, branding, and layouts are the exclusive intellectual property of Saturn Estate and protected under applicable copyright laws.
             </p>
             <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Limitation of Liability</h2>
             <p>
-              Real Estatoe shall not be held liable for any direct or consequential damages arising from the use or inability to use materials on this platform.
+              Saturn Estate shall not be held liable for any direct or consequential damages arising from the use or inability to use materials on this platform.
             </p>
           </div>
         </div>
