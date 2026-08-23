@@ -6,49 +6,49 @@ import Image from 'next/image';
 const testimonials = [
   {
     quote:
-      '"We couldn\'t have asked for a better experience with Saturn Estate. Their expertise and dedication made our home-buying process smooth and stress-free. They found us our dream home and negotiated a great deal. Highly recommended!"',
-    name: 'John',
-    location: 'Lives in New York',
+      'They found the house before we knew how to describe it. The process was unhurried, precise, and entirely without theater.',
+    name: 'John Ellery',
+    location: 'New York',
     avatar:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aae3a4ef7a6f93206b6a_Team_Avatar_5.jpg',
   },
   {
     quote:
-      '"I can\'t thank Saturn Estate enough for helping me find the perfect rental property. They listened to my preferences and found me a beautiful apartment within my budget. Their attention to detail and commitment to customer satisfaction truly stand out."',
-    name: 'Maria H',
-    location: 'Lives in San Fransico',
+      'I asked for a rental that felt like a home, not a placeholder. They listened — and the apartment still feels chosen, not assigned.',
+    name: 'Maria Hale',
+    location: 'San Francisco',
     avatar:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aae394ac97f31bf16bed_Team_Avatar_3.jpg',
   },
   {
     quote:
-      '"I recently sold my property with Saturn Estate, and I was impressed by their professionalism and market knowledge. They went above and beyond to showcase my home and secure a quick sale at a great price. Thank you!"',
-    name: 'Sarah L',
-    location: 'Lives in San Diego',
+      'Selling was handled with unusual care. The market work was sharp; the communication never once felt like a campaign.',
+    name: 'Sarah Lang',
+    location: 'San Diego',
     avatar:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aae3d4a92133be87a9fa_Team_Avatar_4.jpg',
   },
   {
     quote:
-      '"Selling my property through Saturn Estate was a breeze. Their team\'s marketing strategies and negotiation skills were impressive. I was kept informed at every step, and my property sold quickly. I highly recommend their services."',
-    name: 'Whitney K',
-    location: 'Lives in Michigan',
+      'Their negotiation was quiet and effective. I was informed, never managed. The house sold on the terms we hoped for.',
+    name: 'Whitney Keene',
+    location: 'Michigan',
     avatar:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aae301945334e6174f7d_Team_Avatar_1.jpg',
   },
   {
     quote:
-      '"Working with Saturn Estate was a pleasure from start to finish. Their agents were attentive to our needs, patient with our questions, and provided valuable insights into the local market. We\'re now happily settled in our new home, all thanks to them."',
-    name: 'David',
-    location: 'Lives in New York',
+      'Patient with our questions, exact with the market. We are in the house now — and it still feels like the only possible one.',
+    name: 'David Moreau',
+    location: 'New York',
     avatar:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aae3a4ef7a6f93206b6a_Team_Avatar_5.jpg',
   },
   {
     quote:
-      '"We had a fantastic experience with Saturn Estate when selling our family home. Their knowledge of the local market was invaluable, and their dedication to getting us the best deal was evident throughout the process. We couldn\'t be happier with the outcome."',
-    name: 'Susan',
-    location: 'Lives in Dallas',
+      'They understood the family house as more than a listing. The outcome was generous, and the process never once felt extractive.',
+    name: 'Susan Calder',
+    location: 'Dallas',
     avatar:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aae37c23f39276c3ccbd_Team_Avatar_6.jpg',
   },
@@ -61,67 +61,56 @@ export default function TestimonialsSection() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        if (entry.isIntersecting) setIsVisible(true);
       },
-      { threshold: 0.05, rootMargin: '50px' }
+      { threshold: 0.08, rootMargin: '0px 0px -6% 0px' }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-white py-20 md:py-28 border-t border-brand-stroke/30 overflow-hidden">
+    <section ref={sectionRef} className="bg-[#f4f6f7] py-24 md:py-32 overflow-hidden">
       <div className="max-w-[80rem] mx-auto px-[5%]">
-        {/* Section Header */}
         <div
           className={`text-center max-w-2xl mx-auto mb-16 md:mb-20 transition-all duration-700 ease-out ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-7'
           }`}
         >
-          <h2 className="text-3xl sm:text-4xl md:text-[40px] font-bold text-[#1d1d1f] mb-3 tracking-tight">
-            Customer testimonials
-          </h2>
-          <p className="text-brand-text-dark text-base md:text-lg">
-            Lets take a look at what customer has to say about us
+          <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
+            Clients
           </p>
+          <h2 className="font-display text-[2.35rem] sm:text-5xl md:text-[3.25rem] font-medium text-brand-ink tracking-tight leading-[1.08]">
+            In their words
+          </h2>
         </div>
 
-        {/* Testimonials Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
           {testimonials.map((item, idx) => (
             <div
-              key={idx}
-              style={{ transitionDelay: `${idx * 100}ms` }}
-              className={`border border-brand-stroke/60 rounded-2xl p-7 md:p-8 bg-white flex flex-col justify-between transition-all duration-700 ease-out hover:shadow-xl hover:-translate-y-1.5 hover:border-brand-blue/30 ${
-                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              key={item.name}
+              style={{ transitionDelay: `${idx * 70}ms` }}
+              className={`rounded-3xl p-7 md:p-8 bg-white border border-white flex flex-col justify-between transition-all duration-700 ease-out hover:shadow-[0_16px_40px_rgba(20,25,29,0.08)] hover:-translate-y-1 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
-              {/* Quote */}
-              <p className="text-sm md:text-[15px] leading-relaxed text-[#1d1d1f] mb-6 font-normal">
-                {item.quote}
+              <p className="font-display text-[1.28rem] leading-snug text-brand-ink mb-8 font-normal">
+                “{item.quote}”
               </p>
 
-              {/* Client Info */}
-              <div className="flex items-center space-x-3.5 pt-4 border-t border-brand-stroke/40">
-                <div className="relative w-12 h-12 rounded-full overflow-hidden flex-shrink-0 border border-brand-stroke/50">
+              <div className="flex items-center space-x-3.5 pt-5 border-t border-brand-stroke/50">
+                <div className="relative w-11 h-11 rounded-full overflow-hidden flex-shrink-0">
                   <Image
                     src={item.avatar}
                     alt={item.name}
-                    width={48}
-                    height={48}
+                    width={44}
+                    height={44}
                     className="w-full h-full object-cover"
                   />
                 </div>
                 <div>
-                  <h4 className="font-semibold text-[#1d1d1f] text-sm">
-                    {item.name}
-                  </h4>
+                  <h4 className="font-semibold text-brand-ink text-sm">{item.name}</h4>
                   <p className="text-xs text-brand-text-dark">{item.location}</p>
                 </div>
               </div>

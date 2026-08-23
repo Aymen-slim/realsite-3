@@ -7,23 +7,26 @@ export default function InstructionPage() {
       <Navbar />
 
       <section className="pt-36 pb-20 md:pt-44 md:pb-28">
-        <div className="max-w-4xl mx-auto px-[5%] space-y-6 text-brand-text-dark">
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#1d1d1f] tracking-tight mb-8">
+        <div className="max-w-3xl mx-auto px-[5%] space-y-6 text-brand-text-dark">
+          <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
+            Studio
+          </p>
+          <h1 className="font-display text-3xl sm:text-5xl font-medium text-brand-ink tracking-tight mb-8">
             Instructions
           </h1>
 
-          <p className="text-base sm:text-lg leading-relaxed">
-            Welcome to the documentation guide for managing Saturn Estate. Below you will find step-by-step instructions on updating property listings, publishing market insights, and configuring communication channels.
+          <p className="text-base sm:text-lg leading-relaxed font-light">
+            Notes for keeping Saturn Estate current: residences, journal pieces, and how the studio is reached.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Managing Property Listings</h2>
-          <p>
-            Listings can be added or customized directly through the CMS or dynamic Next.js data models. Each property includes high-resolution photography, geo-coordinates, price schedules, and architectural specifications.
+          <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Residences</h2>
+          <p className="font-light">
+            Listings live as data in the Next.js pages. Each needs photography, an address, a price, and a short architectural description — not a brochure paragraph.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Publishing Blog Posts</h2>
-          <p>
-            Insights and market analyses can be authored with rich markdown formatting, category tags, and reading estimates.
+          <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Journal</h2>
+          <p className="font-light">
+            Articles are authored in the post map: a title, a category, a reading time, and a few considered paragraphs.
           </p>
         </div>
       </section>

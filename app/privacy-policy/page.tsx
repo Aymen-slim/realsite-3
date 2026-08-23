@@ -7,26 +7,29 @@ export default function PrivacyPolicyPage() {
       <Navbar />
 
       <section className="pt-36 pb-20 md:pt-44 md:pb-28">
-        <div className="max-w-4xl mx-auto px-[5%]">
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#1d1d1f] tracking-tight mb-8">
+        <div className="max-w-3xl mx-auto px-[5%]">
+          <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
+            Legal
+          </p>
+          <h1 className="font-display text-3xl sm:text-5xl font-medium text-brand-ink tracking-tight mb-8 leading-[1.08]">
             Privacy Policy
           </h1>
 
-          <div className="space-y-6 text-brand-text-dark text-base sm:text-lg leading-relaxed">
+          <div className="space-y-6 text-brand-text-dark text-base sm:text-lg leading-relaxed font-light">
             <p>
-              At Saturn Estate, we are committed to protecting your personal information and privacy. This Privacy Policy describes how we collect, use, and share information when you interact with our website and services.
+              Saturn Estate collects only what is required to represent you: inquiries, listing submissions, and newsletter addresses you choose to give us.
             </p>
-            <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Information We Collect</h2>
+            <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">What we collect</h2>
             <p>
-              We collect information that you provide directly to us when inquiring about properties, subscribing to our newsletter, or submitting property listings.
+              Information you send when asking about a residence, listing a property, or joining the letter. We do not buy lists.
             </p>
-            <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">How We Use Your Information</h2>
+            <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">How it is used</h2>
             <p>
-              Your information is used strictly to provide real estate advisory services, coordinate property viewings, and communicate updates regarding your transactions.
+              To reply, to arrange viewings, and to send the occasional note you asked for. Nothing else.
             </p>
-            <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Data Security</h2>
+            <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Security</h2>
             <p>
-              We implement industry-standard encryption and security protocols to safeguard your personal data against unauthorized access or disclosure.
+              We keep ordinary, current safeguards in place and do not share personal data for advertising.
             </p>
           </div>
         </div>

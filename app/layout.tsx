@@ -1,26 +1,30 @@
 import type { Metadata } from "next";
-import { Lato } from "next/font/google";
+import { Cormorant_Garamond, Plus_Jakarta_Sans } from "next/font/google";
 import "./globals.css";
 
-const lato = Lato({
+const display = Cormorant_Garamond({
   subsets: ["latin"],
-  weight: ["100", "300", "400", "700", "900"],
-  variable: "--font-lato",
+  weight: ["400", "500", "600", "700"],
+  style: ["normal", "italic"],
+  variable: "--font-display",
+  display: "swap",
+});
+
+const sans = Plus_Jakarta_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800"],
+  variable: "--font-sans",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Saturn Estate - Modern Waterfront Properties & Estates",
+  title: "Saturn Estate — Waterfront Residences & Private Estates",
   description:
-    "Explore luxury waterfront properties available for sale or rental, featuring intuitive navigation and stunning visuals. Streamlined property listings to help you find your dream home.",
-  icons: {
-    icon: "https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6526743c8883a6a3ea55e07b_Favicon.jpg",
-    apple: "https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/65267444c0f9ad2654230fd4_Webclip-min.jpg",
-  },
+    "A considered collection of waterfront villas, sky residences, and private estates. Saturn Estate pairs architectural rigor with discreet advisory.",
   openGraph: {
-    title: "Saturn Estate - Modern Waterfront Properties & Estates",
+    title: "Saturn Estate — Waterfront Residences & Private Estates",
     description:
-      "Explore luxury waterfront properties available for sale or rental, featuring intuitive navigation and stunning visuals.",
+      "A considered collection of waterfront villas, sky residences, and private estates.",
     type: "website",
   },
 };
@@ -31,8 +35,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={lato.variable}>
-      <body className="antialiased min-h-screen bg-white text-[#333333] font-sans">
+    <html lang="en" className={`${display.variable} ${sans.variable}`}>
+      <body className="antialiased min-h-screen bg-white text-[#1c2328] font-sans">
         {children}
       </body>
     </html>

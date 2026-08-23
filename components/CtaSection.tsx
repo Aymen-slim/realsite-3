@@ -10,50 +10,38 @@ export default function CtaSection() {
   useEffect(() => {
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+        if (entry.isIntersecting) setIsVisible(true);
       },
-      { threshold: 0.05, rootMargin: '50px' }
+      { threshold: 0.15 }
     );
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
+    if (sectionRef.current) observer.observe(sectionRef.current);
     return () => observer.disconnect();
   }, []);
 
   return (
-    <section ref={sectionRef} className="bg-brand-blue py-20 md:py-28 text-white overflow-hidden">
+    <section ref={sectionRef} className="relative overflow-hidden bg-brand-navy py-24 md:py-32 text-white">
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_50%_0%,rgba(255,255,255,0.12),transparent_55%)]" />
       <div
-        className={`max-w-[48rem] mx-auto px-[5%] text-center transition-all duration-700 ease-out ${
-          isVisible ? 'opacity-100 scale-100 translate-y-0' : 'opacity-0 scale-95 translate-y-8'
+        className={`relative max-w-[46rem] mx-auto px-[5%] text-center transition-all duration-700 ease-out ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
         }`}
       >
-        {/* Title */}
-        <h2 className="text-3xl sm:text-4xl md:text-[44px] font-bold leading-tight mb-5 tracking-tight">
-          Your Dream Home Awaits – Get Started Now
+        <h2 className="font-display text-[2.5rem] sm:text-5xl md:text-[3.4rem] font-medium leading-[1.08] mb-10 tracking-tight">
+          The house is already waiting.
         </h2>
-
-        {/* Subtitle */}
-        <p className="text-base md:text-lg text-white/95 leading-relaxed mb-10 max-w-2xl mx-auto font-normal">
-          Are you ready to embark on your real estate journey? Whether you&apos;re buying, selling, investing, or simply exploring the market, we&apos;re here to make it happen for you. Discover how Saturn Estate can turn your real estate dreams into reality.
-        </p>
-
-        {/* Action Buttons */}
-        <div className="flex flex-wrap items-center justify-center gap-4">
+        <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/listing"
-            className="inline-flex items-center justify-center bg-white text-black hover:bg-white/90 text-base font-semibold px-8 py-3.5 rounded-full transition-all duration-200 shadow-xl hover:scale-105"
+            className="inline-flex items-center justify-center bg-white text-brand-ink hover:bg-white/90 text-sm font-semibold px-8 py-3.5 rounded-full transition-transform duration-300 hover:-translate-y-0.5"
           >
-            Browse Property
+            Browse Residences
           </Link>
           <Link
             href="/list-your-place"
-            className="inline-flex items-center justify-center bg-white/15 backdrop-blur-md text-white border border-white/30 hover:bg-white hover:text-black text-base font-semibold px-8 py-3.5 rounded-full transition-all duration-200 shadow-xl hover:scale-105"
+            className="inline-flex items-center justify-center bg-white/10 text-white border border-white/20 hover:bg-white hover:text-brand-ink text-sm font-semibold px-8 py-3.5 rounded-full transition-all duration-300"
           >
-            Add Listing
+            List a Property
           </Link>
         </div>
       </div>

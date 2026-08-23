@@ -1,117 +1,203 @@
 'use client';
 
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import Image from 'next/image';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { stageOpacity } from '@/hooks/useStageOpacity';
+
+if (typeof window !== 'undefined') {
+  gsap.registerPlugin(ScrollTrigger);
+}
 
 const steps = [
   {
     number: '01',
-    title: 'Inquire and Inspire',
+    title: 'A conversation, not a pitch',
     description:
-      'Take the first step in securing your ideal rental or property by reaching out to us. Your dream property awaits.',
+      'Tell us how you live — light, water, privacy, the rooms that matter. We listen first, then open the collection that fits.',
     image:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aa9cd4a92133be876b45_Image_1.jpg',
-    alt: 'Team discussing real estate',
+    alt: 'Advisors discussing a residence',
   },
   {
     number: '02',
-    title: 'Guided Tours, Your Way',
+    title: 'Viewings on your terms',
     description:
-      'Let us be your personal tour guide, arranging property viewings tailored to your schedule and preferences.',
+      'Private tours arranged around your calendar. No crowded open houses — just the home, the light, and time to decide.',
     image:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aa9c496b7b6fa1c9e9c2_Image_2.jpg',
-    alt: 'Modern building interior',
+    alt: 'Interior of a modern residence',
   },
   {
     number: '03',
-    title: 'Sealing the Deal, Your Style',
+    title: 'Closed with discretion',
     description:
-      "Once you've found your perfect property, we'll handle the details, making it yours in a breeze.",
+      'When the house is the one, we handle negotiation, diligence, and the last mile — so the only ceremony left is the key.',
     image:
       'https://cdn.prod.website-files.com/651fc01488b25b66e6353ec9/6522aa9cbc8918ca54677bbb_Image_3.jpg',
-    alt: 'Real estate closing and key handover',
+    alt: 'Keys to a new residence',
   },
 ];
 
+const RANGES = [
+  [0, 0, 0.22, 0.38],
+  [0.26, 0.4, 0.58, 0.74],
+  [0.62, 0.76, 1, 1.08],
+] as const;
+
+function paint(
+  cards: Array<HTMLElement | null>,
+  dots: Array<HTMLElement | null>,
+  progress: number
+) {
+  cards.forEach((card, i) => {
+    if (!card) return;
+    const opacity = stageOpacity(progress, ...RANGES[i]);
+    const rise = (1 - opacity) * 28;
+    card.style.opacity = String(opacity);
+    card.style.transform = `translateY(${rise}px)`;
+    card.style.pointerEvents = opacity > 0.5 ? 'auto' : 'none';
+  });
+
+  const active = RANGES.reduce((best, range, i) => {
+    const opacity = stageOpacity(progress, ...range);
+    return opacity > best.opacity ? { i, opacity } : best;
+  }, { i: 0, opacity: -1 }).i;
+
+  dots.forEach((dot, i) => {
+    if (!dot) return;
+    const on = i === active;
+    dot.style.width = on ? '40px' : '12px';
+    dot.style.backgroundColor = on ? '#163044' : 'rgba(184, 192, 198, 0.85)';
+  });
+}
+
 export default function HowItWorksSection() {
-  const sectionRef = useRef<HTMLElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
+  const pinRef = useRef<HTMLElement>(null);
+  const cardRefs = useRef<Array<HTMLElement | null>>([]);
+  const dotRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const triggerRef = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
+    const pin = pinRef.current;
+    if (!pin) return;
+
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    paint(cardRefs.current, dotRefs.current, 0);
+    if (reduceMotion) return;
+
+    const trigger = ScrollTrigger.create({
+      trigger: pin,
+      start: 'top top',
+      end: '+=220%',
+      pin: true,
+      pinSpacing: true,
+      scrub: 1.15,
+      anticipatePin: 1,
+      invalidateOnRefresh: true,
+      refreshPriority: -1,
+      onUpdate: (self) => {
+        paint(cardRefs.current, dotRefs.current, self.progress);
       },
-      { threshold: 0.05, rootMargin: '50px' }
-    );
+    });
 
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
+    triggerRef.current = trigger;
+    paint(cardRefs.current, dotRefs.current, trigger.progress);
 
-    return () => observer.disconnect();
+    return () => {
+      trigger.kill();
+      triggerRef.current = null;
+    };
   }, []);
 
+  const goTo = (index: number) => {
+    const trigger = triggerRef.current;
+    if (!trigger) {
+      paint(cardRefs.current, dotRefs.current, index / (steps.length - 1));
+      return;
+    }
+    const distance = trigger.end - trigger.start;
+    const centers = [0.11, 0.49, 0.88];
+    window.scrollTo({
+      top: trigger.start + centers[index] * distance,
+      behavior: 'smooth',
+    });
+  };
+
   return (
-    <section ref={sectionRef} className="bg-white py-20 md:py-28 overflow-hidden border-t border-brand-stroke/30">
-      <div className="max-w-[80rem] mx-auto px-[5%]">
-        {/* Section Header */}
-        <div
-          className={`text-center max-w-2xl mx-auto mb-16 md:mb-24 transition-all duration-700 ease-out ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
-          }`}
-        >
-          <h2 className="text-3xl sm:text-4xl md:text-[40px] font-bold text-[#1d1d1f] mb-4 tracking-tight">
-            How it works
-          </h2>
-          <p className="text-brand-text-dark text-base md:text-lg">
-            Concise overview of the process involved in buying or selling a property
+    <section
+      ref={pinRef}
+      className="relative bg-[#f6f7f8] overflow-hidden border-t border-brand-stroke/40"
+    >
+      <div className="max-w-[80rem] mx-auto px-[5%] h-[100dvh] min-h-[620px] flex flex-col py-20 md:py-24">
+        <div className="text-center max-w-2xl mx-auto mb-8 shrink-0">
+          <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
+            Process
           </p>
+          <h2 className="font-display text-[2.35rem] sm:text-5xl md:text-[3.25rem] font-medium text-brand-ink tracking-tight leading-[1.08]">
+            How a home finds you
+          </h2>
         </div>
 
-        {/* Steps List */}
-        <div className="space-y-20 md:space-y-32">
-          {steps.map((step, idx) => (
-            <div
-              key={idx}
-              className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 lg:gap-20 items-center"
-            >
-              <div
-                style={{ transitionDelay: `${idx * 150}ms` }}
-                className={`step-text max-w-md transition-all duration-700 ease-out ${
-                  idx % 2 === 1 ? 'md:order-2' : ''
-                } ${isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-8'}`}
-              >
-                <div className="text-brand-blue text-2xl md:text-3xl font-mono font-bold mb-3">
-                  {step.number}
-                </div>
-                <h3 className="text-2xl md:text-3xl font-bold text-[#1d1d1f] mb-4 tracking-tight">
-                  {step.title}
-                </h3>
-                <p className="text-brand-text-dark text-base md:text-lg leading-relaxed">
-                  {step.description}
-                </p>
-              </div>
+        <div className="flex items-center justify-center gap-2 mb-8 shrink-0">
+          {steps.map((step, i) => (
+            <button
+              key={step.number}
+              type="button"
+              ref={(node) => {
+                dotRefs.current[i] = node;
+              }}
+              onClick={() => goTo(i)}
+              aria-label={`Show step ${step.number}`}
+              className="h-1.5 rounded-full transition-[width,background-color] duration-500"
+              style={{
+                width: i === 0 ? 40 : 12,
+                backgroundColor: i === 0 ? '#163044' : 'rgba(184, 192, 198, 0.85)',
+              }}
+            />
+          ))}
+        </div>
 
-              <div
-                style={{ transitionDelay: `${idx * 150 + 100}ms` }}
-                className={`step-image w-full overflow-hidden rounded-2xl shadow-xl transition-all duration-700 ease-out hover:shadow-2xl ${
-                  idx % 2 === 1 ? 'md:order-1' : ''
-                } ${isVisible ? 'opacity-100 scale-100' : 'opacity-0 scale-95'}`}
-              >
-                <div className="relative overflow-hidden group">
+        <div className="relative flex-1 min-h-0">
+          {steps.map((step, i) => (
+            <article
+              key={step.number}
+              ref={(node) => {
+                cardRefs.current[i] = node;
+              }}
+              className="absolute inset-0"
+              style={{
+                opacity: i === 0 ? 1 : 0,
+                transform: 'translateY(0px)',
+                pointerEvents: i === 0 ? 'auto' : 'none',
+                willChange: 'opacity, transform',
+              }}
+            >
+              <div className="h-full grid grid-cols-1 md:grid-cols-2 overflow-hidden rounded-[1.75rem] bg-white shadow-[0_18px_50px_rgba(20,25,29,0.07)]">
+                <div className="relative min-h-[210px] md:min-h-0">
                   <Image
                     src={step.image}
                     alt={step.alt}
-                    width={1232}
-                    height={800}
-                    className="w-full h-auto object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                    fill
+                    sizes="(max-width: 768px) 100vw, 50vw"
+                    className="object-cover"
+                    priority={i === 0}
                   />
                 </div>
+                <div className="flex flex-col justify-center px-7 py-8 md:px-12 md:py-12">
+                  <div className="font-display text-brand-blue text-3xl md:text-4xl font-medium mb-4">
+                    {step.number}
+                  </div>
+                  <h3 className="font-display text-[1.85rem] md:text-[2.25rem] font-medium text-brand-ink mb-4 tracking-tight leading-tight">
+                    {step.title}
+                  </h3>
+                  <p className="text-brand-text-dark text-base md:text-lg leading-relaxed font-light max-w-md">
+                    {step.description}
+                  </p>
+                </div>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

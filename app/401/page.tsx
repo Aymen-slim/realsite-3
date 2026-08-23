@@ -12,7 +12,7 @@ export default function PasswordProtectedPage() {
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     if (password.trim() === 'admin' || password.trim() === 'pass') {
-      alert('Access granted!');
+      alert('Access granted.');
     } else {
       setError(true);
     }
@@ -24,12 +24,10 @@ export default function PasswordProtectedPage() {
 
       <section className="pt-40 pb-28 flex items-center justify-center">
         <div className="max-w-md w-full mx-auto px-6 text-center">
-          <div className="w-16 h-16 bg-brand-blue/10 text-brand-blue rounded-2xl flex items-center justify-center mx-auto mb-6">
-            🔒
-          </div>
-          <h1 className="text-3xl font-bold text-[#1d1d1f] mb-3">Protected Page</h1>
-          <p className="text-brand-text-dark text-sm mb-8">
-            This page is password protected. Please enter the password to view the content.
+          <p className="mb-3 text-[11px] font-semibold tracking-[0.28em] uppercase text-brand-blue">Restricted</p>
+          <h1 className="font-display text-3xl font-medium text-brand-ink mb-3">This page is locked.</h1>
+          <p className="text-brand-text-dark text-sm mb-8 font-light">
+            Enter the password to continue.
           </p>
 
           <form onSubmit={handleSubmit} className="space-y-4">
@@ -40,22 +38,22 @@ export default function PasswordProtectedPage() {
                 setPassword(e.target.value);
                 setError(false);
               }}
-              placeholder="Enter password"
-              className="w-full px-4 py-3 rounded-xl border border-brand-stroke focus:outline-none focus:ring-2 focus:ring-brand-blue text-center text-sm"
+              placeholder="Password"
+              className="w-full px-4 py-3 rounded-2xl border border-brand-stroke focus:outline-none focus:ring-2 focus:ring-brand-blue/30 text-center text-sm"
               required
             />
-            {error && <p className="text-xs text-red-500">Incorrect password. Please try again.</p>}
+            {error ? <p className="text-xs text-red-500">That password is not recognized.</p> : null}
             <button
               type="submit"
-              className="w-full bg-brand-blue text-white font-semibold py-3 rounded-full hover:bg-brand-blue/90 transition-all shadow-md"
+              className="w-full bg-brand-navy text-white font-semibold py-3 rounded-full hover:bg-brand-blue transition-colors"
             >
-              Submit
+              Continue
             </button>
           </form>
 
           <div className="mt-8">
-            <Link href="/" className="text-xs text-brand-blue hover:underline">
-              ← Return Home
+            <Link href="/" className="text-xs text-brand-navy hover:underline">
+              ← Return home
             </Link>
           </div>
         </div>

@@ -9,20 +9,18 @@ export default function NotFound() {
 
       <section className="flex-1 flex items-center justify-center pt-40 pb-28 px-[5%] text-center">
         <div className="max-w-md mx-auto">
-          <div className="text-8xl font-black text-brand-blue mb-4 tracking-tighter">
-            404
-          </div>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[#1d1d1f] mb-4">
-            Page Not Found
+          <div className="font-display text-8xl font-medium text-brand-navy mb-4 tracking-tight">404</div>
+          <h1 className="font-display text-3xl sm:text-4xl font-medium text-brand-ink mb-4">
+            This page has moved.
           </h1>
-          <p className="text-brand-text-dark text-base mb-8 leading-relaxed">
-            The page you are looking for doesn&apos;t exist or has been moved to another location.
+          <p className="text-brand-text-dark text-base mb-8 leading-relaxed font-light">
+            The address you asked for is not here. Return home, or write to the studio if you were expecting something particular.
           </p>
           <Link
             href="/"
-            className="inline-flex items-center justify-center bg-brand-blue hover:bg-brand-blue/90 text-white font-semibold px-8 py-3.5 rounded-full transition-all shadow-md hover:scale-105"
+            className="inline-flex items-center justify-center bg-brand-navy hover:bg-brand-blue text-white font-semibold px-8 py-3.5 rounded-full transition-colors"
           >
-            Back to Home
+            Back to home
           </Link>
         </div>
       </section>

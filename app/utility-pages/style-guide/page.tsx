@@ -8,40 +8,45 @@ export default function StyleGuidePage() {
 
       <section className="pt-36 pb-20 md:pt-44 md:pb-28">
         <div className="max-w-4xl mx-auto px-[5%] space-y-12">
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#1d1d1f] tracking-tight">
-            Style Guide
-          </h1>
+          <div>
+            <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
+              System
+            </p>
+            <h1 className="font-display text-3xl sm:text-5xl font-medium text-brand-ink tracking-tight">
+              Style guide
+            </h1>
+          </div>
 
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold text-[#1d1d1f]">Color Palette</h2>
+            <h2 className="font-display text-2xl font-medium text-brand-ink">Color</h2>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-              <div className="p-4 rounded-xl bg-brand-blue text-white font-mono text-xs">
-                <div className="font-bold mb-1">Brand Blue</div>
-                #4b7697
+              <div className="p-4 rounded-2xl bg-brand-navy text-white font-mono text-xs">
+                <div className="font-semibold mb-1">Navy</div>
+                #163044
               </div>
-              <div className="p-4 rounded-xl bg-brand-blue-light text-white font-mono text-xs">
-                <div className="font-bold mb-1">Blue Light</div>
-                #7fa5c0
+              <div className="p-4 rounded-2xl bg-brand-blue text-white font-mono text-xs">
+                <div className="font-semibold mb-1">Blue</div>
+                #3a657f
               </div>
-              <div className="p-4 rounded-xl bg-brand-blue-tag text-black font-mono text-xs">
-                <div className="font-bold mb-1">Blue Tag</div>
-                #c1cfd9
+              <div className="p-4 rounded-2xl bg-brand-blue-tag text-brand-ink font-mono text-xs">
+                <div className="font-semibold mb-1">Mist</div>
+                #c5d4de
               </div>
-              <div className="p-4 rounded-xl bg-brand-bg-gray text-black font-mono text-xs border border-brand-stroke">
-                <div className="font-bold mb-1">Bg Gray</div>
-                #e8e8e8
+              <div className="p-4 rounded-2xl bg-brand-bg-gray text-brand-ink font-mono text-xs border border-brand-stroke">
+                <div className="font-semibold mb-1">Paper</div>
+                #eef1f3
               </div>
             </div>
           </div>
 
           <div className="space-y-4">
-            <h2 className="text-2xl font-bold text-[#1d1d1f]">Typography</h2>
-            <div className="space-y-2 text-[#1d1d1f]">
-              <div className="text-4xl font-bold">Heading 1 - Lato Bold</div>
-              <div className="text-3xl font-bold">Heading 2 - Lato Bold</div>
-              <div className="text-2xl font-bold">Heading 3 - Lato Bold</div>
-              <div className="text-xl font-bold">Heading 4 - Lato Bold</div>
-              <p className="text-base text-brand-text-dark">Body Text - Lato Regular</p>
+            <h2 className="font-display text-2xl font-medium text-brand-ink">Type</h2>
+            <div className="space-y-3 text-brand-ink">
+              <div className="font-display text-5xl font-medium">Display — Cormorant Garamond</div>
+              <div className="text-lg font-medium">Sans — Plus Jakarta Sans</div>
+              <p className="text-base text-brand-text-dark font-light">
+                Body is set light, with generous leading. Headlines stay in the display serif.
+              </p>
             </div>
           </div>
         </div>

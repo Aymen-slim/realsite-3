@@ -10,17 +10,26 @@ const config: Config = {
     extend: {
       colors: {
         brand: {
-          blue: "#4b7697",
-          "blue-light": "#7fa5c0",
-          "blue-tag": "#c1cfd9",
-          "bg-gray": "#e8e8e8",
-          "text-dark": "#676767",
-          stroke: "#d0d0d0",
-          "stroke-dark": "#bcbcbc",
+          blue: "#3a657f",
+          "blue-light": "#6d94ad",
+          "blue-tag": "#c5d4de",
+          "bg-gray": "#eef1f3",
+          "text-dark": "#5a636b",
+          stroke: "#d7dce0",
+          "stroke-dark": "#b8c0c6",
+          ink: "#14191d",
+          navy: "#163044",
         },
       },
       fontFamily: {
-        sans: ["var(--font-lato)", "Lato", "sans-serif"],
+        sans: ["var(--font-sans)", "Plus Jakarta Sans", "sans-serif"],
+        display: ["var(--font-display)", "Cormorant Garamond", "serif"],
+      },
+      scale: {
+        108: "1.08",
+      },
+      transitionTimingFunction: {
+        out: "cubic-bezier(0.16, 1, 0.3, 1)",
       },
     },
   },

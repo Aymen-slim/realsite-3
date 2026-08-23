@@ -7,23 +7,26 @@ export default function LicensePage() {
       <Navbar />
 
       <section className="pt-36 pb-20 md:pt-44 md:pb-28">
-        <div className="max-w-4xl mx-auto px-[5%] space-y-6 text-brand-text-dark">
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#1d1d1f] tracking-tight mb-8">
-            Licensing &amp; Assets
+        <div className="max-w-3xl mx-auto px-[5%] space-y-6 text-brand-text-dark">
+          <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
+            Legal
+          </p>
+          <h1 className="font-display text-3xl sm:text-5xl font-medium text-brand-ink tracking-tight mb-8">
+            Licensing
           </h1>
 
-          <p className="text-base sm:text-lg leading-relaxed">
-            All photography, typography, and iconography utilized throughout this platform are licensed for commercial and personal usage.
+          <p className="text-base sm:text-lg leading-relaxed font-light">
+            Photography, type, and marks used on this site are licensed for the studio’s commercial use.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Photography</h2>
-          <p>
-            Curated imagery sourced from Unsplash and proprietary architectural commissions under authorized commercial licensing.
+          <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Photography</h2>
+          <p className="font-light">
+            Imagery from licensed commissions and stock under commercial terms.
           </p>
 
-          <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Typography</h2>
-          <p>
-            Google Fonts - Lato font family released under the Open Font License (OFL).
+          <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Typography</h2>
+          <p className="font-light">
+            Cormorant Garamond and Plus Jakarta Sans, served by Google Fonts under the SIL Open Font License.
           </p>
         </div>
       </section>

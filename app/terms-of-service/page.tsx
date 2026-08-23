@@ -7,26 +7,29 @@ export default function TermsOfServicePage() {
       <Navbar />
 
       <section className="pt-36 pb-20 md:pt-44 md:pb-28">
-        <div className="max-w-4xl mx-auto px-[5%]">
-          <h1 className="text-3xl sm:text-5xl font-bold text-[#1d1d1f] tracking-tight mb-8">
+        <div className="max-w-3xl mx-auto px-[5%]">
+          <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
+            Legal
+          </p>
+          <h1 className="font-display text-3xl sm:text-5xl font-medium text-brand-ink tracking-tight mb-8 leading-[1.08]">
             Terms of Service
           </h1>
 
-          <div className="space-y-6 text-brand-text-dark text-base sm:text-lg leading-relaxed">
+          <div className="space-y-6 text-brand-text-dark text-base sm:text-lg leading-relaxed font-light">
             <p>
-              Welcome to Saturn Estate. By accessing or using our website, listings, and advisory services, you agree to comply with and be bound by the following terms and conditions.
+              By using this site and the advisory services of Saturn Estate, you agree to the terms below.
             </p>
-            <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Use of Website and Listings</h2>
+            <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Listings</h2>
             <p>
-              All property listings, architectural renderings, pricing data, and market reports presented on this website are for informational purposes and subject to prior sale, change, or withdrawal without notice.
+              Residences, drawings, and prices are offered subject to prior sale, change, or withdrawal. Nothing here is an offer until it is written and signed.
             </p>
-            <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Intellectual Property</h2>
+            <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Work product</h2>
             <p>
-              All content, photography, branding, and layouts are the exclusive intellectual property of Saturn Estate and protected under applicable copyright laws.
+              Photography, words, and the arrangement of this site belong to Saturn Estate unless stated otherwise.
             </p>
-            <h2 className="text-2xl font-bold text-[#1d1d1f] pt-4">Limitation of Liability</h2>
+            <h2 className="font-display text-2xl font-medium text-brand-ink pt-4">Liability</h2>
             <p>
-              Saturn Estate shall not be held liable for any direct or consequential damages arising from the use or inability to use materials on this platform.
+              Saturn Estate is not liable for losses arising from use of this site beyond what the law requires.
             </p>
           </div>
         </div>
