@@ -101,7 +101,7 @@ export default function ListingPage() {
                     fill
                     className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                   />
-                  <span className="absolute bottom-3 left-3 bg-white/92 backdrop-blur-md text-brand-ink text-[11px] tracking-wide uppercase font-semibold px-3 py-1 rounded-full">
+                  <span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md text-brand-ink text-[11px] tracking-wide uppercase font-semibold px-3 py-1 rounded-full">
                     {listing.tag}
                   </span>
                 </div>

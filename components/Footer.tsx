@@ -41,22 +41,29 @@ export default function Footer() {
             </p>
 
             {submitted ? (
-              <div className="bg-[#eef6f1] border border-[#cfe3d6] text-[#24543a] p-4 rounded-2xl text-sm mb-4">
+              <div
+                aria-live="polite"
+                className="bg-[#eef6f1] border border-[#cfe3d6] text-[#24543a] p-4 rounded-2xl text-sm mb-4"
+              >
                 Received. We will write only when there is something worth opening.
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3 mb-3">
+                <label htmlFor="newsletter-email" className="sr-only">
+                  Email address
+                </label>
                 <input
+                  id="newsletter-email"
                   type="email"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="Email address"
                   required
-                  className="flex-1 px-4 py-2.5 text-sm rounded-full border border-brand-stroke bg-[#f7f8f9] focus:outline-none focus:border-brand-blue focus:bg-white"
+                  className="flex-1 px-4 py-2.5 text-sm rounded-full border border-brand-stroke bg-[#f7f8f9] focus:outline-none focus:border-brand-blue focus:bg-white focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
                 />
                 <button
                   type="submit"
-                  className="bg-brand-navy text-white hover:bg-brand-blue font-semibold text-sm px-6 py-2.5 rounded-full transition-colors duration-200"
+                  className="bg-brand-navy text-white hover:bg-brand-blue font-semibold text-sm px-6 py-2.5 rounded-full transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
                 >
                   Subscribe
                 </button>
@@ -161,12 +168,32 @@ export default function Footer() {
         <div className="w-full h-px bg-brand-stroke/80 mb-7" />
 
         <div className="flex flex-col-reverse md:flex-row items-center justify-between text-xs sm:text-sm text-brand-text-dark gap-4">
-          <div>© {new Date().getFullYear()} Saturn Estate. All rights reserved.</div>
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-3 gap-y-1">
+            <span>© {new Date().getFullYear()} Saturn Estate. All rights reserved.</span>
+            <span aria-hidden="true" className="text-brand-stroke-dark">·</span>
+            <span>
+              Built by{' '}
+              <a
+                href="https://flowdigital.space/index-fr"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-medium text-brand-ink hover:text-brand-blue underline decoration-brand-stroke underline-offset-4 hover:decoration-brand-blue transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+              >
+                Flow
+              </a>
+            </span>
+          </div>
           <div className="flex items-center space-x-6">
-            <Link href="/privacy-policy" className="hover:text-brand-ink transition-colors">
+            <Link
+              href="/privacy-policy"
+              className="hover:text-brand-ink transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+            >
               Privacy
             </Link>
-            <Link href="/terms-of-service" className="hover:text-brand-ink transition-colors">
+            <Link
+              href="/terms-of-service"
+              className="hover:text-brand-ink transition-colors rounded-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2"
+            >
               Terms
             </Link>
           </div>

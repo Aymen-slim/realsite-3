@@ -33,13 +33,13 @@ export default function CtaSection() {
         <div className="flex flex-wrap items-center justify-center gap-3">
           <Link
             href="/listing"
-            className="inline-flex items-center justify-center bg-white text-brand-ink hover:bg-white/90 text-sm font-semibold px-8 py-3.5 rounded-full transition-transform duration-300 hover:-translate-y-0.5"
+            className="inline-flex items-center justify-center bg-white text-brand-ink hover:bg-white/90 text-sm font-semibold px-8 py-3.5 rounded-full transition-transform duration-300 hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
           >
             Browse Residences
           </Link>
           <Link
             href="/list-your-place"
-            className="inline-flex items-center justify-center bg-white/10 text-white border border-white/20 hover:bg-white hover:text-brand-ink text-sm font-semibold px-8 py-3.5 rounded-full transition-all duration-300"
+            className="inline-flex items-center justify-center bg-white/10 text-white border border-white/20 hover:bg-white hover:text-brand-ink text-sm font-semibold px-8 py-3.5 rounded-full transition-all duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-brand-navy"
           >
             List a Property
           </Link>

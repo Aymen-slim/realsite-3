@@ -20,7 +20,7 @@ export default function PageHero({ eyebrow, title, subtitle }: PageHeroProps) {
           {title}
         </h1>
         {subtitle ? (
-          <p className="text-base sm:text-lg text-white/68 max-w-xl font-light leading-relaxed animate-slide-in-0-8s">
+          <p className="text-base sm:text-lg text-white/75 max-w-xl font-light leading-relaxed animate-slide-in-0-8s">
             {subtitle}
           </p>
         ) : null}

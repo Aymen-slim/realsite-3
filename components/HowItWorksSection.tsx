@@ -49,15 +49,24 @@ const RANGES: ReadonlyArray<readonly [number, number, number, number]> = [
 function paint(
   cards: Array<HTMLElement | null>,
   dots: Array<HTMLElement | null>,
+  buttons: Array<HTMLButtonElement | null>,
   progress: number
 ) {
   cards.forEach((card, i) => {
     if (!card) return;
     const opacity = stageOpacity(progress, ...RANGES[i]);
     const rise = (1 - opacity) * 28;
+    const isInteractive = opacity > 0.5;
     card.style.opacity = String(opacity);
     card.style.transform = `translateY(${rise}px)`;
-    card.style.pointerEvents = opacity > 0.5 ? 'auto' : 'none';
+    card.style.pointerEvents = isInteractive ? 'auto' : 'none';
+    if (isInteractive) {
+      card.removeAttribute('aria-hidden');
+      (card as HTMLElement & { inert?: boolean }).inert = false;
+    } else {
+      card.setAttribute('aria-hidden', 'true');
+      (card as HTMLElement & { inert?: boolean }).inert = true;
+    }
   });
 
   const active = RANGES.reduce((best, range, i) => {
@@ -71,12 +80,18 @@ function paint(
     dot.style.width = on ? '40px' : '12px';
     dot.style.backgroundColor = on ? '#163044' : 'rgba(184, 192, 198, 0.85)';
   });
+
+  buttons.forEach((btn, i) => {
+    if (!btn) return;
+    btn.setAttribute('aria-current', i === active ? 'step' : 'false');
+  });
 }
 
 export default function HowItWorksSection() {
   const pinRef = useRef<HTMLElement>(null);
   const cardRefs = useRef<Array<HTMLElement | null>>([]);
-  const dotRefs = useRef<Array<HTMLButtonElement | null>>([]);
+  const dotRefs = useRef<Array<HTMLSpanElement | null>>([]);
+  const buttonRefs = useRef<Array<HTMLButtonElement | null>>([]);
   const triggerRef = useRef<ScrollTrigger | null>(null);
 
   useEffect(() => {
@@ -84,7 +99,7 @@ export default function HowItWorksSection() {
     if (!pin) return;
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    paint(cardRefs.current, dotRefs.current, 0);
+    paint(cardRefs.current, dotRefs.current, buttonRefs.current, 0);
     if (reduceMotion) return;
 
     const trigger = ScrollTrigger.create({
@@ -98,12 +113,12 @@ export default function HowItWorksSection() {
       invalidateOnRefresh: true,
       refreshPriority: -1,
       onUpdate: (self) => {
-        paint(cardRefs.current, dotRefs.current, self.progress);
+        paint(cardRefs.current, dotRefs.current, buttonRefs.current, self.progress);
       },
     });
 
     triggerRef.current = trigger;
-    paint(cardRefs.current, dotRefs.current, trigger.progress);
+    paint(cardRefs.current, dotRefs.current, buttonRefs.current, trigger.progress);
 
     return () => {
       trigger.kill();
@@ -114,7 +129,7 @@ export default function HowItWorksSection() {
   const goTo = (index: number) => {
     const trigger = triggerRef.current;
     if (!trigger) {
-      paint(cardRefs.current, dotRefs.current, index / (steps.length - 1));
+      paint(cardRefs.current, dotRefs.current, buttonRefs.current, index / (steps.length - 1));
       return;
     }
     const distance = trigger.end - trigger.start;
@@ -131,7 +146,7 @@ export default function HowItWorksSection() {
       className="relative bg-[#f6f7f8] overflow-hidden border-t border-brand-stroke/40"
     >
       <div className="max-w-[80rem] mx-auto px-[5%] h-[100dvh] min-h-[620px] flex flex-col py-20 md:py-24">
-        <div className="text-center max-w-2xl mx-auto mb-8 shrink-0">
+        <div className="text-center max-w-2xl mx-auto mb-6 shrink-0">
           <p className="mb-3 text-[11px] sm:text-xs font-semibold tracking-[0.28em] uppercase text-brand-blue">
             Process
           </p>
@@ -140,22 +155,30 @@ export default function HowItWorksSection() {
           </h2>
         </div>
 
-        <div className="flex items-center justify-center gap-2 mb-8 shrink-0">
+        <div className="flex items-center justify-center gap-1 mb-6 shrink-0">
           {steps.map((step, i) => (
             <button
               key={step.number}
               type="button"
               ref={(node) => {
-                dotRefs.current[i] = node;
+                buttonRefs.current[i] = node;
               }}
               onClick={() => goTo(i)}
-              aria-label={`Show step ${step.number}`}
-              className="h-1.5 rounded-full transition-[width,background-color] duration-500"
-              style={{
-                width: i === 0 ? 40 : 12,
-                backgroundColor: i === 0 ? '#163044' : 'rgba(184, 192, 198, 0.85)',
-              }}
-            />
+              aria-label={`Show step ${step.number}: ${step.title}`}
+              aria-current={i === 0 ? 'step' : 'false'}
+              className="min-h-[40px] px-1.5 inline-flex items-center justify-center rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 focus-visible:ring-offset-[#f6f7f8]"
+            >
+              <span
+                ref={(node) => {
+                  dotRefs.current[i] = node;
+                }}
+                className="block h-1.5 rounded-full transition-[width,background-color] duration-500"
+                style={{
+                  width: i === 0 ? 40 : 12,
+                  backgroundColor: i === 0 ? '#163044' : 'rgba(184, 192, 198, 0.85)',
+                }}
+              />
+            </button>
           ))}
         </div>
 
@@ -166,6 +189,7 @@ export default function HowItWorksSection() {
               ref={(node) => {
                 cardRefs.current[i] = node;
               }}
+              aria-hidden={i === 0 ? undefined : true}
               className="absolute inset-0"
               style={{
                 opacity: i === 0 ? 1 : 0,

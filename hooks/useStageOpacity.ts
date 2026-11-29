@@ -25,8 +25,16 @@ export function applyStageStyles(
     if (!node) return;
     const opacity = stageOpacity(progress, ...ranges[i]);
     const translate = (1 - opacity) * 18;
+    const isInteractive = opacity > 0.45;
     node.style.opacity = String(opacity);
     node.style.transform = `translateY(calc(-50% + ${translate}px))`;
-    node.style.pointerEvents = opacity > 0.45 ? 'auto' : 'none';
+    node.style.pointerEvents = isInteractive ? 'auto' : 'none';
+    if (isInteractive) {
+      node.removeAttribute('aria-hidden');
+      (node as HTMLElement & { inert?: boolean }).inert = false;
+    } else {
+      node.setAttribute('aria-hidden', 'true');
+      (node as HTMLElement & { inert?: boolean }).inert = true;
+    }
   });
 }

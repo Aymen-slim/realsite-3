@@ -95,7 +95,7 @@ export default function RecentListingsSection() {
               key={listing.slug}
               href={`/listing/${listing.slug}`}
               style={{ transitionDelay: `${idx * 110}ms` }}
-              className={`group block rounded-3xl p-3 bg-[#f7f8f9] border border-transparent transition-all duration-700 ease-out hover:bg-white hover:shadow-[0_22px_55px_rgba(20,25,29,0.1)] hover:-translate-y-1.5 hover:border-brand-stroke ${
+              className={`group block rounded-3xl p-3 bg-[#f7f8f9] border border-transparent transition-all duration-700 ease-out hover:bg-white hover:shadow-[0_22px_55px_rgba(20,25,29,0.1)] hover:-translate-y-1.5 hover:border-brand-stroke focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-2 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
@@ -107,7 +107,7 @@ export default function RecentListingsSection() {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 33vw, 400px"
                   className="object-cover transition-transform duration-700 ease-out group-hover:scale-108"
                 />
-                <span className="absolute bottom-3 left-3 bg-white/92 backdrop-blur-md text-brand-ink text-[11px] tracking-wide uppercase font-semibold px-3 py-1 rounded-full">
+                <span className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-md text-brand-ink text-[11px] tracking-wide uppercase font-semibold px-3 py-1 rounded-full">
                   {listing.tag}
                 </span>
               </div>

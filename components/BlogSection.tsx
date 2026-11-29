@@ -87,7 +87,10 @@ export default function BlogSection() {
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'
               }`}
             >
-              <Link href={`/post/${blog.slug}`} className="block">
+              <Link
+                href={`/post/${blog.slug}`}
+                className="block rounded-2xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-navy focus-visible:ring-offset-4"
+              >
                 <div className="relative aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-gray-100">
                   <Image
                     src={blog.image}

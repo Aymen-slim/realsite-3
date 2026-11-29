@@ -129,7 +129,7 @@ export default function ListingDetailPage({ params }: { params: { slug: string }
                   className="object-cover"
                   priority
                 />
-                <span className="absolute top-4 left-4 bg-white/92 backdrop-blur-md text-brand-ink text-[11px] tracking-wide uppercase font-semibold px-3.5 py-1.5 rounded-full">
+                <span className="absolute top-4 left-4 bg-white/90 backdrop-blur-md text-brand-ink text-[11px] tracking-wide uppercase font-semibold px-3.5 py-1.5 rounded-full">
                   {listing.tag}
                 </span>
               </div>
